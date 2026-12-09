@@ -1,0 +1,67 @@
+{
+  "total": 320,
+  "rings": {
+    "motion": [
+      {
+        "label": "Static",
+        "count": 160
+      },
+      {
+        "label": "Dynamic",
+        "count": 160
+      }
+    ],
+    "objects": [
+      {
+        "label": "Everyday objects",
+        "count": 96
+      },
+      {
+        "label": "Animals",
+        "count": 80
+      },
+      {
+        "label": "Transport",
+        "count": 60
+      },
+      {
+        "label": "People",
+        "count": 48
+      },
+      {
+        "label": "Plants",
+        "count": 16
+      },
+      {
+        "label": "Architecture",
+        "count": 16
+      },
+      {
+        "label": "Robots",
+        "count": 4
+      }
+    ],
+    "tasks": [
+      {
+        "label": "Single replacement",
+        "count": 80,
+        "task": "single_once"
+      },
+      {
+        "label": "Repeated replacement",
+        "count": 80,
+        "task": "single_multi"
+      },
+      {
+        "label": "Progressive introduction",
+        "count": 80,
+        "task": "multi_add"
+      },
+      {
+        "label": "Alternating replacement",
+        "count": 80,
+        "task": "multi_alternate"
+      }
+    ]
+  }
+}

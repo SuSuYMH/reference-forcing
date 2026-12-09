@@ -1,0 +1,273 @@
+{
+  "duration": 30.0,
+  "caseCount": 320,
+  "referenceCount": 960,
+  "tasks": [
+    {
+      "id": "single_once",
+      "title": "Single replacement",
+      "description": "Replace one existing subject once, then continue the scene.",
+      "caseCount": 80,
+      "motion": {
+        "low": 40,
+        "high": 40
+      },
+      "eventsPerCase": 1,
+      "example": {
+        "motion": "low",
+        "scene": "A musical-instrument gallery with a broad central display bay. The instrument is isolated from the wall, with its full body, neck or bell visible.",
+        "initialPrompt": "A musical-instrument gallery with a broad central display bay. The instrument is isolated from the wall, with its full body, neck or bell visible. The shot contains exactly 1 main object. The central area contains an independent stable display surface with clear space around the complete object. One continuous shot from a locked tripod; no cuts, pan, tilt, zoom, orbit or camera shake. Keep every named subject completely visible with comfortable margins, including the full body, base and any extended limbs or wings. Movements stay inside the assigned areas; no crossing or leaving the frame. Show only the listed objects, with no duplicates.\n\nObject 1: center of the frame; a plain brown acoustic guitar on a stable support; remaining physically stationary with the complete shape, support contact and surface appearance unchanged.",
+        "objects": [
+          {
+            "id": "object_1",
+            "label": "Center subject",
+            "slot": "center",
+            "appearance": "a plain brown acoustic guitar on a stable support"
+          }
+        ],
+        "events": [
+          {
+            "time": 5.0,
+            "validUntil": 30.0,
+            "target": "object_1",
+            "operation": "replace",
+            "title": "Replace center subject",
+            "appearance": "a reddish-brown bowed string instrument with a rounded wooden body and dark fingerboard",
+            "motion": "remaining physically stationary with the complete shape, support contact and surface appearance unchanged",
+            "image": "media/benchmark/rf320_0026_ref1.webp",
+            "editPrompt": "Image 1 is the current video frame being edited. Image 2 is the reference image. Replace only a plain brown acoustic guitar on a stable support in the center of Image 1 with a reddish-brown bowed string instrument with a rounded wooden body and dark fingerboard from Image 2. Keep the target's screen position and approximate scale. Match its facing direction, body orientation, pose, current action phase and support contact as seen in Image 1 wherever they fit the new object's anatomy. For a different body or support, use the closest physically valid pose and contact in the same area. Remove obsolete parts and restore uncovered background. Use Image 2 only for the new object's identity, shape and appearance. Keep Image 1's camera viewpoint. Keep exactly 1 main subject. Keep the other objects, background, lighting and perspective as in Image 1. Preserve the instant of the edit; leave subsequent motion to the video prompt.",
+            "videoPrompt": "A musical-instrument gallery with a broad central display bay. The instrument is isolated from the wall, with its full body, neck or bell visible. The shot contains exactly 1 main object. The central area contains an independent stable display surface with clear space around the complete object. One continuous shot from a locked tripod; no cuts, pan, tilt, zoom, orbit or camera shake. Keep every named subject completely visible with comfortable margins, including the full body, base and any extended limbs or wings. Movements stay inside the assigned areas; no crossing or leaving the frame. Show only the listed objects, with no duplicates.\n\nObject 1: center of the frame; a reddish-brown bowed string instrument with a rounded wooden body and dark fingerboard; remaining physically stationary with the complete shape, support contact and surface appearance unchanged."
+          }
+        ]
+      }
+    },
+    {
+      "id": "single_multi",
+      "title": "Repeated replacement",
+      "description": "Replace the same subject four times. Each reference defines a new appearance.",
+      "caseCount": 80,
+      "motion": {
+        "low": 40,
+        "high": 40
+      },
+      "eventsPerCase": 4,
+      "example": {
+        "motion": "high",
+        "scene": "A sunny clearing with a short open path fully contained in the fixed shot.",
+        "initialPrompt": "A sunny clearing with a short open path fully contained in the fixed shot. The shot contains exactly 1 main object. The central area has an open ground patch large enough for a short natural turn and two small movements. One continuous shot from a locked tripod; no cuts, pan, tilt, zoom, orbit or camera shake. Keep every named subject completely visible with comfortable margins, including the full body, base and any extended limbs or wings. Movements stay inside the assigned areas; no crossing or leaving the frame. Show only the listed objects, with no duplicates.\n\nObject 1: center of the frame; a small brown goat with short horns; lowering the head toward the ground and then lifting it slowly while the body stays in its area.",
+        "objects": [
+          {
+            "id": "object_1",
+            "label": "Center subject",
+            "slot": "center",
+            "appearance": "a small brown goat with short horns"
+          }
+        ],
+        "events": [
+          {
+            "time": 5.0,
+            "validUntil": 10.0,
+            "target": "object_1",
+            "operation": "replace",
+            "title": "Replace center subject",
+            "appearance": "a small lizard",
+            "motion": "turning the whole body through a quarter turn within its own patch and pausing in side view",
+            "image": "media/benchmark/rf320_0137_ref1.webp",
+            "editPrompt": "Image 1 is the current video frame being edited. Image 2 is the reference image. Replace only a small brown goat with short horns in the center of Image 1 with a small lizard from Image 2. Keep the target's screen position and approximate scale. Match its facing direction, body orientation, pose, current action phase and support contact as seen in Image 1 wherever they fit the new object's anatomy. For a different body or support, use the closest physically valid pose and contact in the same area. Remove obsolete parts and restore uncovered background. Use Image 2 only for the new object's identity, shape and appearance. Keep Image 1's camera viewpoint. Do not bring over reference bystanders, handheld props, food, branches or floor scenery. Keep exactly 1 main subject. Keep the other objects, background, lighting and perspective as in Image 1. Preserve the instant of the edit; leave subsequent motion to the video prompt.",
+            "videoPrompt": "A sunny clearing with a short open path fully contained in the fixed shot. The shot contains exactly 1 main object. The central area has an open ground patch large enough for a short natural turn and two small movements. One continuous shot from a locked tripod; no cuts, pan, tilt, zoom, orbit or camera shake. Keep every named subject completely visible with comfortable margins, including the full body, base and any extended limbs or wings. Movements stay inside the assigned areas; no crossing or leaving the frame. Show only the listed objects, with no duplicates.\n\nObject 1: center of the frame; a small lizard; turning the whole body through a quarter turn within its own patch and pausing in side view."
+          },
+          {
+            "time": 10.0,
+            "validUntil": 15.0,
+            "target": "object_1",
+            "operation": "replace",
+            "title": "Replace center subject",
+            "appearance": "a small frog",
+            "motion": "moving a short distance back toward the middle of its own patch, then stopping",
+            "image": "media/benchmark/rf320_0137_ref2.webp",
+            "editPrompt": "Image 1 is the current video frame being edited. Image 2 is the reference image. Replace only a small lizard in the center of Image 1 with a small frog from Image 2. Keep the target's screen position and approximate scale. Match its facing direction, body orientation, pose, current action phase and support contact as seen in Image 1 wherever they fit the new object's anatomy. For a different body or support, use the closest physically valid pose and contact in the same area. Remove obsolete parts and restore uncovered background. Use Image 2 only for the new object's identity, shape and appearance. Keep Image 1's camera viewpoint. Do not bring over reference bystanders, handheld props, food, branches or floor scenery. Keep exactly 1 main subject. Keep the other objects, background, lighting and perspective as in Image 1. Preserve the instant of the edit; leave subsequent motion to the video prompt.",
+            "videoPrompt": "A sunny clearing with a short open path fully contained in the fixed shot. The shot contains exactly 1 main object. The central area has an open ground patch large enough for a short natural turn and two small movements. One continuous shot from a locked tripod; no cuts, pan, tilt, zoom, orbit or camera shake. Keep every named subject completely visible with comfortable margins, including the full body, base and any extended limbs or wings. Movements stay inside the assigned areas; no crossing or leaving the frame. Show only the listed objects, with no duplicates.\n\nObject 1: center of the frame; a small frog; moving a short distance back toward the middle of its own patch, then stopping."
+          },
+          {
+            "time": 15.0,
+            "validUntil": 20.0,
+            "target": "object_1",
+            "operation": "replace",
+            "title": "Replace center subject",
+            "appearance": "a large, woolly and gentle farm animal",
+            "motion": "keeping the body planted and slowly looking left, then right, with clearly visible head movement",
+            "image": "media/benchmark/rf320_0137_ref3.webp",
+            "editPrompt": "Image 1 is the current video frame being edited. Image 2 is the reference image. Replace only a small frog in the center of Image 1 with a large, woolly and gentle farm animal from Image 2. Keep the target's screen position and approximate scale. Match its facing direction, body orientation, pose, current action phase and support contact as seen in Image 1 wherever they fit the new object's anatomy. For a different body or support, use the closest physically valid pose and contact in the same area. Remove obsolete parts and restore uncovered background. Use Image 2 only for the new object's identity, shape and appearance. Keep Image 1's camera viewpoint. Do not bring over reference bystanders, handheld props, food, branches or floor scenery. Keep exactly 1 main subject. Keep the other objects, background, lighting and perspective as in Image 1. Preserve the instant of the edit; leave subsequent motion to the video prompt.",
+            "videoPrompt": "A sunny clearing with a short open path fully contained in the fixed shot. The shot contains exactly 1 main object. The central area has an open ground patch large enough for a short natural turn and two small movements. One continuous shot from a locked tripod; no cuts, pan, tilt, zoom, orbit or camera shake. Keep every named subject completely visible with comfortable margins, including the full body, base and any extended limbs or wings. Movements stay inside the assigned areas; no crossing or leaving the frame. Show only the listed objects, with no duplicates.\n\nObject 1: center of the frame; a large, woolly and gentle farm animal; keeping the body planted and slowly looking left, then right, with clearly visible head movement."
+          },
+          {
+            "time": 20.0,
+            "validUntil": 30.0,
+            "target": "object_1",
+            "operation": "replace",
+            "title": "Replace center subject",
+            "appearance": "the Red Panda",
+            "motion": "taking two short natural strides within its own patch and stopping with the body fully visible",
+            "image": "media/benchmark/rf320_0137_ref4.webp",
+            "editPrompt": "Image 1 is the current video frame being edited. Image 2 is the reference image. Replace only a large, woolly and gentle farm animal in the center of Image 1 with the Red Panda from Image 2. Keep the target's screen position and approximate scale. Match its facing direction, body orientation, pose, current action phase and support contact as seen in Image 1 wherever they fit the new object's anatomy. For a different body or support, use the closest physically valid pose and contact in the same area. Remove obsolete parts and restore uncovered background. Use Image 2 only for the new object's identity, shape and appearance. Keep Image 1's camera viewpoint. Do not bring over reference bystanders, handheld props, food, branches or floor scenery. Keep exactly 1 main subject. Keep the other objects, background, lighting and perspective as in Image 1. Preserve the instant of the edit; leave subsequent motion to the video prompt.",
+            "videoPrompt": "A sunny clearing with a short open path fully contained in the fixed shot. The shot contains exactly 1 main object. The central area has an open ground patch large enough for a short natural turn and two small movements. One continuous shot from a locked tripod; no cuts, pan, tilt, zoom, orbit or camera shake. Keep every named subject completely visible with comfortable margins, including the full body, base and any extended limbs or wings. Movements stay inside the assigned areas; no crossing or leaving the frame. Show only the listed objects, with no duplicates.\n\nObject 1: center of the frame; the Red Panda; taking two short natural strides within its own patch and stopping with the body fully visible."
+          }
+        ]
+      }
+    },
+    {
+      "id": "multi_add",
+      "title": "Progressive introduction",
+      "description": "Start with an empty scene and introduce three subjects one at a time.",
+      "caseCount": 80,
+      "motion": {
+        "low": 40,
+        "high": 40
+      },
+      "eventsPerCase": 3,
+      "example": {
+        "motion": "low",
+        "scene": "A sunny courtyard with a distant empty display plot, a broad foreground floor and a low empty plinth.",
+        "initialPrompt": "A sunny courtyard with a distant empty display plot, a broad foreground floor and a low empty plinth. Every marked display area is empty. No main objects are visible yet. One continuous shot from a locked tripod; no cuts, pan, tilt, zoom, orbit or camera shake. Keep every named subject completely visible with comfortable margins, including the full body, base and any extended limbs or wings. Movements stay inside the assigned areas; no crossing or leaving the frame. Show only the listed objects, with no duplicates.\n\nNo main objects yet.",
+        "objects": [
+          {
+            "id": "object_1",
+            "label": "Left subject",
+            "slot": "left",
+            "appearance": null
+          },
+          {
+            "id": "object_2",
+            "label": "Middle subject",
+            "slot": "middle",
+            "appearance": null
+          },
+          {
+            "id": "object_3",
+            "label": "Right subject",
+            "slot": "right",
+            "appearance": null
+          }
+        ],
+        "events": [
+          {
+            "time": 5.0,
+            "validUntil": 30.0,
+            "target": "object_1",
+            "operation": "introduce",
+            "title": "Introduce left subject",
+            "appearance": "a small dark stone church with pointed arched windows",
+            "motion": "remaining physically stationary with the complete shape, support contact and surface appearance unchanged",
+            "image": "media/benchmark/rf320_0165_ref1.webp",
+            "editPrompt": "Image 1 is the current video frame being edited. Image 2 is the reference image. Add a small dark stone church with pointed arched windows from Image 2 to the empty left third of Image 1. Start securely supported on the assigned display surface with the complete silhouette visible. Use a natural orientation for Image 1's scene and support. Use Image 2 only for the new object's identity, shape and appearance. Keep Image 1's camera viewpoint. Keep the building on its existing footprint with the roof and entrance visible; remove old architecture outside the new silhouette. Keep exactly 1 main subject. Keep the other objects, background, lighting and perspective as in Image 1. Preserve the instant of the edit; leave subsequent motion to the video prompt.",
+            "videoPrompt": "A sunny courtyard with a distant display plot, a broad foreground floor and a low plinth. The shot contains exactly 1 main object. The left third contains an unobstructed building footprint, with the complete roof and base kept visible. Leave the reserved middle third and right third of the frame empty. One continuous shot from a locked tripod; no cuts, pan, tilt, zoom, orbit or camera shake. Keep every named subject completely visible with comfortable margins, including the full body, base and any extended limbs or wings. Movements stay inside the assigned areas; no crossing or leaving the frame. Show only the listed objects, with no duplicates.\n\nObject 1: left third of the frame; a small dark stone church with pointed arched windows; remaining physically stationary with the complete shape, support contact and surface appearance unchanged."
+          },
+          {
+            "time": 10.0,
+            "validUntil": 30.0,
+            "target": "object_2",
+            "operation": "introduce",
+            "title": "Introduce middle subject",
+            "appearance": "a woman in an asymmetric black dance dress with gold floral details",
+            "motion": "standing relaxed on the floor mark, breathing naturally with both hands lowered",
+            "image": "media/benchmark/rf320_0193_ref2.webp",
+            "editPrompt": "Image 1 is the current video frame being edited. Image 2 is the reference image. Add a woman in an asymmetric black dance dress with gold floral details from Image 2 to the empty middle third of Image 1. Start upright with feet supported and both arms relaxed; use a neutral whole-body heading toward the camera. Use a natural orientation for Image 1's scene and support. Use Image 2 only for the new object's identity, shape and appearance. Keep Image 1's camera viewpoint. Do not bring over reference bystanders, handheld props, food, branches or floor scenery. Keep the existing left subject unchanged in identity, current pose and position. Keep exactly 2 main subjects. Keep the other objects, background, lighting and perspective as in Image 1. Preserve the instant of the edit; leave subsequent motion to the video prompt.",
+            "videoPrompt": "A sunny courtyard with a distant display plot, a broad foreground floor and a low plinth. The shot contains exactly 2 main objects. The left third contains an unobstructed building footprint, with the complete roof and base kept visible. The middle third has a clear full-body floor mark, two short steps of room and ample overhead arm and jumping space. Leave the reserved right third of the frame empty. One continuous shot from a locked tripod; no cuts, pan, tilt, zoom, orbit or camera shake. Keep every named subject completely visible with comfortable margins, including the full body, base and any extended limbs or wings. Movements stay inside the assigned areas; no crossing or leaving the frame. Show only the listed objects, with no duplicates.\n\nObject 1: left third of the frame; a small dark stone church with pointed arched windows; remaining physically stationary with the complete shape, support contact and surface appearance unchanged.\nObject 2: middle third of the frame; a woman in an asymmetric black dance dress with gold floral details; standing relaxed on the floor mark, breathing naturally with both hands lowered."
+          },
+          {
+            "time": 15.0,
+            "validUntil": 30.0,
+            "target": "object_3",
+            "operation": "introduce",
+            "title": "Introduce right subject",
+            "appearance": "the Slinky Dog",
+            "motion": "remaining physically stationary with the complete shape, support contact and surface appearance unchanged",
+            "image": "media/benchmark/rf320_0189_ref3.webp",
+            "editPrompt": "Image 1 is the current video frame being edited. Image 2 is the reference image. Add the Slinky Dog from Image 2 to the empty right third of Image 1. Start securely supported on the assigned display surface with the complete silhouette visible. Use a natural orientation for Image 1's scene and support. Use Image 2 only for the new object's identity, shape and appearance. Keep Image 1's camera viewpoint. Keep the existing left subject, middle subject unchanged in identity, current pose and position. Keep exactly 3 main subjects. Keep the other objects, background, lighting and perspective as in Image 1. Preserve the instant of the edit; leave subsequent motion to the video prompt.",
+            "videoPrompt": "A sunny courtyard with a distant display plot, a broad foreground floor and a low plinth. The shot contains exactly 3 main objects. The left third contains an unobstructed building footprint, with the complete roof and base kept visible. The middle third has a clear full-body floor mark, two short steps of room and ample overhead arm and jumping space. The right third contains an independent stable display surface with clear space around the complete object. One continuous shot from a locked tripod; no cuts, pan, tilt, zoom, orbit or camera shake. Keep every named subject completely visible with comfortable margins, including the full body, base and any extended limbs or wings. Movements stay inside the assigned areas; no crossing or leaving the frame. Show only the listed objects, with no duplicates.\n\nObject 1: left third of the frame; a small dark stone church with pointed arched windows; remaining physically stationary with the complete shape, support contact and surface appearance unchanged.\nObject 2: middle third of the frame; a woman in an asymmetric black dance dress with gold floral details; keeping both feet planted and slowly turning the head toward the side of the scene.\nObject 3: right third of the frame; the Slinky Dog; remaining physically stationary with the complete shape, support contact and surface appearance unchanged."
+          }
+        ]
+      }
+    },
+    {
+      "id": "multi_alternate",
+      "title": "Alternating replacement",
+      "description": "Update two existing subjects in turn while preserving the other subject's current appearance.",
+      "caseCount": 80,
+      "motion": {
+        "low": 40,
+        "high": 40
+      },
+      "eventsPerCase": 4,
+      "example": {
+        "motion": "high",
+        "scene": "A detailed model demonstration yard with separate straight rail sections and adjacent marked road bays. All vehicles are scale display models reproducing the supplied identities; rails and road bays do not intersect. Use a slightly elevated front-oblique view that reveals all support contacts.",
+        "initialPrompt": "A detailed model demonstration yard with separate straight rail sections and adjacent marked road bays. All vehicles are scale display models reproducing the supplied identities; rails and road bays do not intersect. Use a slightly elevated front-oblique view that reveals all support contacts. The shot contains exactly 2 main objects. The left third contains a separate level bay, with one vehicle length of movement room and no intersecting route. The right third contains its own straight display track, with room for the complete depicted train to move slightly. One continuous shot from a locked tripod; no cuts, pan, tilt, zoom, orbit or camera shake. Keep every named subject completely visible with comfortable margins, including the full body, base and any extended limbs or wings. Movements stay inside the assigned areas; no crossing or leaving the frame. Show only the listed objects, with no duplicates.\n\nObject 1: left third of the frame; a scale model of compact yellow four-wheeled utility vehicle; following a short shallow arc within its bay, then stopping at a slight diagonal.\nObject 2: right third of the frame; a compact gray model rail vehicle on its track; moving slowly forward by one short carriage length along its own straight display track.",
+        "objects": [
+          {
+            "id": "object_1",
+            "label": "Left subject",
+            "slot": "left",
+            "appearance": "a scale model of compact yellow four-wheeled utility vehicle"
+          },
+          {
+            "id": "object_2",
+            "label": "Right subject",
+            "slot": "right",
+            "appearance": "a compact gray model rail vehicle on its track"
+          }
+        ],
+        "events": [
+          {
+            "time": 5.0,
+            "validUntil": 15.0,
+            "target": "object_1",
+            "operation": "replace",
+            "title": "Replace left subject",
+            "appearance": "a detailed scale model of a long bright yellow-green bus with a pink side band and dark windows",
+            "motion": "rolling back toward the middle of its marked bay and stopping without crossing a lane boundary",
+            "image": "media/benchmark/rf320_0307_ref1.webp",
+            "editPrompt": "Image 1 is the current video frame being edited. Image 2 is the reference image. Replace only a scale model of compact yellow four-wheeled utility vehicle in the left third of Image 1 with a detailed scale model of a long bright yellow-green bus with a pink side band and dark windows from Image 2. Keep the target's screen position and approximate scale. Match its facing direction, body orientation, pose, current action phase and support contact as seen in Image 1 wherever they fit the new object's anatomy. For a different body or support, use the closest physically valid pose and contact in the same area. Remove obsolete parts and restore uncovered background. Use Image 2 only for the new object's identity, shape and appearance. Keep Image 1's camera viewpoint. Preserve the new wheels or tracks; never add human legs to a wheeled or tracked object. Keep the existing right subject unchanged in identity, current pose and position. Keep exactly 2 main subjects. Keep the other objects, background, lighting and perspective as in Image 1. Preserve the instant of the edit; leave subsequent motion to the video prompt.",
+            "videoPrompt": "A detailed model demonstration yard with separate straight rail sections and adjacent marked road bays. All vehicles are scale display models reproducing the supplied identities; rails and road bays do not intersect. Use a slightly elevated front-oblique view that reveals all support contacts. The shot contains exactly 2 main objects. The left third contains a separate level bay, with one vehicle length of movement room and no intersecting route. The right third contains its own straight display track, with room for the complete depicted train to move slightly. One continuous shot from a locked tripod; no cuts, pan, tilt, zoom, orbit or camera shake. Keep every named subject completely visible with comfortable margins, including the full body, base and any extended limbs or wings. Movements stay inside the assigned areas; no crossing or leaving the frame. Show only the listed objects, with no duplicates.\n\nObject 1: left third of the frame; a detailed scale model of a long bright yellow-green bus with a pink side band and dark windows; rolling back toward the middle of its marked bay and stopping without crossing a lane boundary.\nObject 2: right third of the frame; a compact gray model rail vehicle on its track; braking to a clear stop with the whole depicted train remaining visible."
+          },
+          {
+            "time": 10.0,
+            "validUntil": 20.0,
+            "target": "object_2",
+            "operation": "replace",
+            "title": "Replace right subject",
+            "appearance": "a detailed scale model of a blue diesel locomotive with a rectangular cab, dark windows and pale side lettering",
+            "motion": "moving slowly backward along the same track by half a carriage length",
+            "image": "media/benchmark/rf320_0317_ref2.webp",
+            "editPrompt": "Image 1 is the current video frame being edited. Image 2 is the reference image. Replace only a compact gray model rail vehicle on its track in the right third of Image 1 with a detailed scale model of a blue diesel locomotive with a rectangular cab, dark windows and pale side lettering from Image 2. Keep the target's screen position and approximate scale. Match its facing direction, body orientation, pose, current action phase and support contact as seen in Image 1 wherever they fit the new object's anatomy. For a different body or support, use the closest physically valid pose and contact in the same area. Remove obsolete parts and restore uncovered background. Use Image 2 only for the new object's identity, shape and appearance. Keep Image 1's camera viewpoint. Preserve the existing support, rails or water contact outside the replaced body; exclude the reference landscape. Keep the existing left subject unchanged in identity, current pose and position. Keep exactly 2 main subjects. Keep the other objects, background, lighting and perspective as in Image 1. Preserve the instant of the edit; leave subsequent motion to the video prompt.",
+            "videoPrompt": "A detailed model demonstration yard with separate straight rail sections and adjacent marked road bays. All vehicles are scale display models reproducing the supplied identities; rails and road bays do not intersect. Use a slightly elevated front-oblique view that reveals all support contacts. The shot contains exactly 2 main objects. The left third contains a separate level bay, with one vehicle length of movement room and no intersecting route. The right third contains its own straight display track, with room for the complete depicted train to move slightly. One continuous shot from a locked tripod; no cuts, pan, tilt, zoom, orbit or camera shake. Keep every named subject completely visible with comfortable margins, including the full body, base and any extended limbs or wings. Movements stay inside the assigned areas; no crossing or leaving the frame. Show only the listed objects, with no duplicates.\n\nObject 1: left third of the frame; a detailed scale model of a long bright yellow-green bus with a pink side band and dark windows; rolling forward by half a vehicle length within its own lane and braking to a clear stop.\nObject 2: right third of the frame; a detailed scale model of a blue diesel locomotive with a rectangular cab, dark windows and pale side lettering; moving slowly backward along the same track by half a carriage length."
+          },
+          {
+            "time": 15.0,
+            "validUntil": 30.0,
+            "target": "object_1",
+            "operation": "replace",
+            "title": "Replace left subject",
+            "appearance": "a detailed scale model of a long red-and-gray city bus with dark side windows and a white roof",
+            "motion": "reversing slowly by half a vehicle length while remaining entirely inside its own lane",
+            "image": "media/benchmark/rf320_0307_ref3.webp",
+            "editPrompt": "Image 1 is the current video frame being edited. Image 2 is the reference image. Replace only a detailed scale model of a long bright yellow-green bus with a pink side band and dark windows in the left third of Image 1 with a detailed scale model of a long red-and-gray city bus with dark side windows and a white roof from Image 2. Keep the target's screen position and approximate scale. Match its facing direction, body orientation, pose, current action phase and support contact as seen in Image 1 wherever they fit the new object's anatomy. For a different body or support, use the closest physically valid pose and contact in the same area. Remove obsolete parts and restore uncovered background. Use Image 2 only for the new object's identity, shape and appearance. Keep Image 1's camera viewpoint. Preserve the new wheels or tracks; never add human legs to a wheeled or tracked object. Keep the existing right subject unchanged in identity, current pose and position. Keep exactly 2 main subjects. Keep the other objects, background, lighting and perspective as in Image 1. Preserve the instant of the edit; leave subsequent motion to the video prompt.",
+            "videoPrompt": "A detailed model demonstration yard with separate straight rail sections and adjacent marked road bays. All vehicles are scale display models reproducing the supplied identities; rails and road bays do not intersect. Use a slightly elevated front-oblique view that reveals all support contacts. The shot contains exactly 2 main objects. The left third contains a separate level bay, with one vehicle length of movement room and no intersecting route. The right third contains its own straight display track, with room for the complete depicted train to move slightly. One continuous shot from a locked tripod; no cuts, pan, tilt, zoom, orbit or camera shake. Keep every named subject completely visible with comfortable margins, including the full body, base and any extended limbs or wings. Movements stay inside the assigned areas; no crossing or leaving the frame. Show only the listed objects, with no duplicates.\n\nObject 1: left third of the frame; a detailed scale model of a long red-and-gray city bus with dark side windows and a white roof; reversing slowly by half a vehicle length while remaining entirely inside its own lane.\nObject 2: right third of the frame; a detailed scale model of a blue diesel locomotive with a rectangular cab, dark windows and pale side lettering; moving forward toward the middle of its own display-track section and stopping."
+          },
+          {
+            "time": 20.0,
+            "validUntil": 30.0,
+            "target": "object_2",
+            "operation": "replace",
+            "title": "Replace right subject",
+            "appearance": "a detailed scale model of a white high-speed train with a rounded pointed nose, dark windshield and thin red stripe",
+            "motion": "moving slowly forward by one short carriage length along its own straight display track",
+            "image": "media/benchmark/rf320_0317_ref4.webp",
+            "editPrompt": "Image 1 is the current video frame being edited. Image 2 is the reference image. Replace only a detailed scale model of a blue diesel locomotive with a rectangular cab, dark windows and pale side lettering in the right third of Image 1 with a detailed scale model of a white high-speed train with a rounded pointed nose, dark windshield and thin red stripe from Image 2. Keep the target's screen position and approximate scale. Match its facing direction, body orientation, pose, current action phase and support contact as seen in Image 1 wherever they fit the new object's anatomy. For a different body or support, use the closest physically valid pose and contact in the same area. Remove obsolete parts and restore uncovered background. Use Image 2 only for the new object's identity, shape and appearance. Keep Image 1's camera viewpoint. Preserve the existing support, rails or water contact outside the replaced body; exclude the reference landscape. Keep the existing left subject unchanged in identity, current pose and position. Keep exactly 2 main subjects. Keep the other objects, background, lighting and perspective as in Image 1. Preserve the instant of the edit; leave subsequent motion to the video prompt.",
+            "videoPrompt": "A detailed model demonstration yard with separate straight rail sections and adjacent marked road bays. All vehicles are scale display models reproducing the supplied identities; rails and road bays do not intersect. Use a slightly elevated front-oblique view that reveals all support contacts. The shot contains exactly 2 main objects. The left third contains a separate level bay, with one vehicle length of movement room and no intersecting route. The right third contains its own straight display track, with room for the complete depicted train to move slightly. One continuous shot from a locked tripod; no cuts, pan, tilt, zoom, orbit or camera shake. Keep every named subject completely visible with comfortable margins, including the full body, base and any extended limbs or wings. Movements stay inside the assigned areas; no crossing or leaving the frame. Show only the listed objects, with no duplicates.\n\nObject 1: left third of the frame; a detailed scale model of a long red-and-gray city bus with dark side windows and a white roof; following a short shallow arc within its bay, then stopping at a slight diagonal.\nObject 2: right third of the frame; a detailed scale model of a white high-speed train with a rounded pointed nose, dark windshield and thin red stripe; moving slowly forward by one short carriage length along its own straight display track."
+          }
+        ]
+      }
+    }
+  ]
+}

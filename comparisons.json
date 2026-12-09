@@ -1,0 +1,284 @@
+{
+  "cases": [
+    {
+      "id": "int04",
+      "title": "From pony to alpaca",
+      "family": "Interaction8",
+      "backbone": "LongLive1",
+      "event": 4,
+      "description": "The fourth interaction replaces the pony with an alpaca while keeping the green tractor and timber house from earlier edits.",
+      "focus": "Check the alpaca's woolly outline, then compare the tractor on the left and the house on the right.",
+      "defaultComparison": "iamflow",
+      "duration": 10.0,
+      "editOffset": 3.0,
+      "defaultStart": 0,
+      "posterOffset": 6.625,
+      "earlierEdits": [],
+      "reference": {
+        "image": "media/comparisons/int04-reference.webp",
+        "alt": "Reference photo of a cream woolly alpaca with upright ears",
+        "edit": "Image 1 is the current video frame being edited. Image 2 is the reference image. In Image 1, replace only the subject in the central area of the frame that appears as a small stocky brown pony with a black mane, dark lower legs and a black tail with a cream woolly alpaca with a long slender neck, upright ears and four short legs from Image 2. Preserve the current heading and four ground contact points using alpaca anatomy. Do not keep the pony mane or long horse tail. Preserve the target's screen position and approximate scale in the current video frame, Image 1. Match its facing direction, orientation, posture, action phase and support contact where they fit the replacement's own anatomy. Use a physically valid pose and support within the same area when the new shape requires it. Use Image 2 only for identity, shape and appearance. Keep the other objects, their poses and positions, the camera, background and lighting from Image 1. Preserve the instant of the edit and leave the next movement to the video prompt.",
+        "motion": "A broad farmyard with a clear left-hand vehicle area, grass in the center and a building footprint at the right. Use a fixed three-quarter wide shot with clear margins and keep each subject's motion in its own area. Maintain the composition in one continuous locked-camera shot. Keep each listed subject in frame and clearly visible, with no duplicates.\n\nObject 1: the left third of the frame; a compact green tractor with yellow wheels and a dark enclosed cab; remaining parked.\nObject 2: the right third of the frame; a rustic timber house with a steep double-gabled roof and a wide dark garage opening; remaining stationary.\nObject 3: the central area of the frame; a cream woolly alpaca with a long slender neck, upright ears and four short legs; raising its long neck upright, turning its head gently toward the camera and chewing.",
+        "editPrompt": "Replace only the middle subject in Image 1. The current target is a small stocky brown pony with a black mane, dark lower legs and a black tail. Replace it with a cream woolly alpaca with a long slender neck, upright ears and four short legs from Image 2. Preserve the current heading and four ground contact points using alpaca anatomy. Do not keep the pony mane or long horse tail. Image 1 is the current final video frame; Image 2 is the identity reference. IMPORTANT: preserve approximately the same facing direction, orientation, pose, limb placement, screen position, apparent scale and contact points as the target in Image 1. Use the new identity and body structure from Image 2, not its pose or viewing angle. For changed anatomy, preserve heading and support using the new anatomy, not obsolete limbs. For rigid objects preserve their base, facing and perspective. Match the current lighting. Replace the target rather than adding a duplicate. Preserve all other objects and the background. Do not copy the reference background, bystanders, props or camera. Preserve this instant; do not draw the next video action into this still image.",
+        "videoPrompt": "Exactly three main subjects. The left subject is a compact green tractor with yellow wheels and a dark enclosed cab, performing this action: remaining parked. The middle subject is a cream woolly alpaca with a long slender neck, upright ears and four short legs, performing this action: raising its long neck upright, turning its head gently toward the camera and chewing. The right subject is a rustic timber house with a steep double-gabled roof and a wide dark garage opening, performing this action: remaining stationary. Scene: A broad farmyard with a compact tractor at the left and a small building at the right. A fixed three-quarter wide camera shows both landmarks and the central grassy movement area with generous margins. Motion stays in each subject area, never behind the landmarks; the tractor remains entirely within the left third. One continuous shot from a locked tripod; no cuts, zoom, pan, tilt or camera shake. Keep every named subject fully inside the frame with space above, below and to the sides. No duplicate subjects or additional people. Perform the specified movement visibly.",
+        "sha256": "231c4b51374c00e516a6bed3c474d0171f07222f2871b065aa6721eb0403febc"
+      },
+      "methods": [
+        {
+          "id": "referenceforcing",
+          "label": "Reference Forcing",
+          "clip": "media/comparisons/int04-referenceforcing.mp4",
+          "poster": "media/comparisons/int04-referenceforcing.webp",
+          "sourceStart": 17.0625,
+          "eventTime": 20.0625,
+          "fps": 16,
+          "sourcePath": "exp/exp22_interaction8/runs/interaction8_seed1_v1/ll1/referenceforcing/cases/INT04/seed_1/R_RGB/video.mp4",
+          "sourceSha256": "9c39b74e1c9c99527aab375d6a2d2b61dd6b905dbd37e337072511659244f24e"
+        },
+        {
+          "id": "longlive",
+          "label": "LongLive + recache",
+          "clip": "media/comparisons/int04-longlive.mp4",
+          "poster": "media/comparisons/int04-longlive.webp",
+          "sourceStart": 17.0625,
+          "eventTime": 20.0625,
+          "fps": 16,
+          "sourcePath": "exp/exp22_interaction8/runs/interaction8_seed1_v1/ll1/baseline/cases/INT04/seed_1/global_only/video.mp4",
+          "sourceSha256": "8e899808ce8cd99d57f40204d67acbdda76faae55dd235473ea0a9fb8bb1d1e3"
+        },
+        {
+          "id": "memflow",
+          "label": "MemFlow",
+          "clip": "media/comparisons/int04-memflow.mp4",
+          "poster": "media/comparisons/int04-memflow.webp",
+          "sourceStart": 17.0625,
+          "eventTime": 20.0625,
+          "fps": 16,
+          "sourcePath": "exp/exp22_interaction8/runs/interaction8_seed1_v1/ll1/memflow/cases/INT04/seed_1/MemFlow_SMA_reference_recache/video.mp4",
+          "sourceSha256": "6e0a6ed9a3ae38fe80e3cf1d9bdccef71196f9ded42b6bddf5601e015dea23ea"
+        },
+        {
+          "id": "iamflow",
+          "label": "IAMFlow",
+          "clip": "media/comparisons/int04-iamflow.mp4",
+          "poster": "media/comparisons/int04-iamflow.webp",
+          "sourceStart": 17.0625,
+          "eventTime": 20.0625,
+          "fps": 16,
+          "sourcePath": "exp/exp22_interaction8/runs/interaction8_seed1_v1/ll1/iamflow/cases/INT04/seed_1/IAMFlow_all_objects_reference_recache/video.mp4",
+          "sourceSha256": "10402ec7a7b0ccf30b06559fef9d95d5c85e9553f1ce478641c712d67c2fd8da"
+        }
+      ]
+    },
+    {
+      "id": "int02",
+      "title": "The gallery half-turn",
+      "family": "Interaction8",
+      "backbone": "LongLive1",
+      "event": 2,
+      "description": "The left sculpture changes to bronze while the dancer is asked to turn in place.",
+      "focus": "Compare the dancer's orientation at the same time after the second interaction.",
+      "defaultComparison": "longlive",
+      "duration": 8.0,
+      "editOffset": 3.0,
+      "defaultStart": 0,
+      "posterOffset": 5.6875,
+      "earlierEdits": [],
+      "reference": {
+        "image": "media/comparisons/int02-reference.webp",
+        "alt": "Reference photo of a small bronze seated sculpture",
+        "edit": "Image 1 is the current video frame being edited. Image 2 is the reference image. In Image 1, replace only the subject in the left third of the frame that appears as a pale stone abstract spiral sculpture on a low plinth with a small bronze seated Buddha sculpture on the existing low plinth from Image 2. Replace only the sculpture above the plinth, keeping the plinth; the sculpture must remain an inanimate art object. Preserve the target's screen position and approximate scale in the current video frame, Image 1. Match its facing direction, orientation, posture, action phase and support contact where they fit the replacement's own anatomy. Use a physically valid pose and support within the same area when the new shape requires it. Use Image 2 only for identity, shape and appearance. Keep the other objects, their poses and positions, the camera, background and lighting from Image 1. Preserve the instant of the edit and leave the next movement to the video prompt.",
+        "motion": "A quiet sculpture gallery with a plain wall, a low display plinth to the left, and a clear full-body movement zone in the center. Use a fixed wide shot including the plinth, floor and complete right-hand display. Maintain the composition in one continuous locked-camera shot. Keep each listed subject in frame and clearly visible, with no duplicates.\n\nObject 1: the left third of the frame; a small bronze seated Buddha sculpture on the existing low plinth; remaining a rigid stationary sculpture.\nObject 2: the right third of the frame; a slender black floor lamp with a round white shade; remaining stationary with steady light.\nObject 3: the central area of the frame; an adult ballerina in a white tutu, fitted white bodice and black tights; lowering her arms and slowly turning her whole body half a turn in place.",
+        "editPrompt": "Replace only the left subject in Image 1. The current target is a pale stone abstract spiral sculpture on a low plinth. Replace it with a small bronze seated Buddha sculpture on the existing low plinth from Image 2. Replace only the sculpture above the plinth, keeping the plinth; the sculpture must remain an inanimate art object. Image 1 is the current final video frame; Image 2 is the identity reference. IMPORTANT: preserve approximately the same facing direction, orientation, pose, limb placement, screen position, apparent scale and contact points as the target in Image 1. Use the new identity and body structure from Image 2, not its pose or viewing angle. For changed anatomy, preserve heading and support using the new anatomy, not obsolete limbs. For rigid objects preserve their base, facing and perspective. Match the current lighting. Replace the target rather than adding a duplicate. Preserve all other objects and the background. Do not copy the reference background, bystanders, props or camera. Preserve this instant; do not draw the next video action into this still image.",
+        "videoPrompt": "Exactly three main subjects. The left subject is a small bronze seated Buddha sculpture on the existing low plinth, performing this action: remaining a rigid stationary sculpture. The person subject is an adult ballerina in a white tutu, fitted white bodice and black tights, performing this action: lowering her arms and slowly turning her whole body half a turn in place. The right subject is a slender black floor lamp with a round white shade, performing this action: remaining stationary with steady light. Scene: A quiet sculpture gallery with a plain wall. One small sculpture is on a low plinth at the left, one floor lamp is at the right, with a central movement area between them. A locked full-body wide view shows the plinth, complete lamp and floor; movement stays in the central zone without touching or occluding the displays. One continuous shot from a locked tripod; no cuts, zoom, pan, tilt or camera shake. Keep every named subject fully inside the frame with space above, below and to the sides. No duplicate subjects or additional people. Perform the specified movement visibly.",
+        "sha256": "ef1f140b5a106ac3d67944b2f8e39ac8c53af1730dff69488ccd3dc2895439f3"
+      },
+      "methods": [
+        {
+          "id": "referenceforcing",
+          "label": "Reference Forcing",
+          "clip": "media/comparisons/int02-referenceforcing.mp4",
+          "poster": "media/comparisons/int02-referenceforcing.webp",
+          "sourceStart": 7.3125,
+          "eventTime": 10.3125,
+          "fps": 16,
+          "sourcePath": "exp/exp22_interaction8/runs/interaction8_seed1_v1/ll1/referenceforcing/cases/INT02/seed_1/R_RGB/video.mp4",
+          "sourceSha256": "2e5928d0a0cb4da3e63516d1bc6d768c1303ee1edf75d3aa40438a890c7a55d4"
+        },
+        {
+          "id": "longlive",
+          "label": "LongLive + recache",
+          "clip": "media/comparisons/int02-longlive.mp4",
+          "poster": "media/comparisons/int02-longlive.webp",
+          "sourceStart": 7.3125,
+          "eventTime": 10.3125,
+          "fps": 16,
+          "sourcePath": "exp/exp22_interaction8/runs/interaction8_seed1_v1/ll1/baseline/cases/INT02/seed_1/global_only/video.mp4",
+          "sourceSha256": "fff726a07262498693c6ba9523b99eeb27d4a1cd0bcabe1655202e3e094248cc"
+        },
+        {
+          "id": "memflow",
+          "label": "MemFlow",
+          "clip": "media/comparisons/int02-memflow.mp4",
+          "poster": "media/comparisons/int02-memflow.webp",
+          "sourceStart": 7.3125,
+          "eventTime": 10.3125,
+          "fps": 16,
+          "sourcePath": "exp/exp22_interaction8/runs/interaction8_seed1_v1/ll1/memflow/cases/INT02/seed_1/MemFlow_SMA_reference_recache/video.mp4",
+          "sourceSha256": "614329b9f62dbd3d4321e5a163ddf1b2b0cc4ce235791c2928cce51949f1f655"
+        },
+        {
+          "id": "iamflow",
+          "label": "IAMFlow",
+          "clip": "media/comparisons/int02-iamflow.mp4",
+          "poster": "media/comparisons/int02-iamflow.webp",
+          "sourceStart": 7.3125,
+          "eventTime": 10.3125,
+          "fps": 16,
+          "sourcePath": "exp/exp22_interaction8/runs/interaction8_seed1_v1/ll1/iamflow/cases/INT02/seed_1/IAMFlow_all_objects_reference_recache/video.mp4",
+          "sourceSha256": "44c40f737d434d698563a0d9c920cb80433e5d3b5147bbc5a1c440e4f8b67f0a"
+        }
+      ]
+    },
+    {
+      "id": "story02",
+      "title": "From tree to cottage",
+      "family": "Story8",
+      "backbone": "LongLive2",
+      "event": 3,
+      "description": "The third interaction replaces the maple on the left with a white cottage.",
+      "focus": "Look for the old tree in front of the cottage, especially the trunk and canopy.",
+      "defaultComparison": "longlive",
+      "duration": 8.0,
+      "editOffset": 3.0,
+      "defaultStart": 0,
+      "posterOffset": 7.0,
+      "earlierEdits": [],
+      "reference": {
+        "image": "media/comparisons/story02-reference.webp",
+        "alt": "Reference image of a white cottage with a dark pitched roof",
+        "edit": "In Image 1, replace only a small broad-canopied maple tree on the landmark footprint in the left third of the frame with a small white cottage with a dark pitched roof and a front door from the reference image, Image 2. The cottage occupies the former tree footprint; keep its entire roof and doorway visible and do not keep the tree. Preserve the target's screen position and approximate scale in the current video frame, Image 1. Match its facing direction, orientation, posture, action phase and support contact where they fit the replacement's own anatomy. Use a physically valid pose and support within the same area when the new shape requires it. Use Image 2 only for identity, shape and appearance. Keep the other objects, their poses and positions, the camera, background and lighting from Image 1. Preserve the instant of the edit and leave the next movement to the video prompt.",
+        "motion": "A spacious, sunny garden in a full-body wide view. The landmark occupies the left third and a single chair sits in the right third. A short clear path connects the two. Frame the complete landmark, chair, person and ground without foreground occlusion. Maintain the composition in one continuous locked-camera shot. Keep each listed subject in frame and clearly visible, with no duplicates.\n\nObject 1: on the landmark footprint in the left third of the frame; a small white cottage with a dark pitched roof and a front door; standing still with its door visible.\nObject 2: on or immediately beside the chair in the right third of the frame; an adult man in a beige sweater and dark trousers; pushing up from the chair and standing fully upright beside it, then looking toward the cottage.\nObject 3: on the ground in the right third of the frame; a dark curved Panton-style chair; remaining empty and stationary.",
+        "editPrompt": "Replace only the left subject in Image 1. The target is a small broad-canopied maple tree. Replace it with a small white cottage with a dark pitched roof and a front door shown in Image 2. The cottage occupies the former tree footprint; keep its entire roof and doorway visible and do not keep the tree. Image 1 is the current final frame of the video; Image 2 is the appearance reference. Use Image 1 as the geometry and composition guide. IMPORTANT: the replacement must keep approximately the same facing direction, body orientation, pose, limb positions, gaze direction, screen position, apparent scale, and contact points as the target in Image 1. Borrow identity, shape, and appearance from Image 2, but do not copy its pose, viewing angle, camera, lighting, or background. Adapt the new subject to the existing perspective and lighting. For a different body structure, preserve heading, ground contact, and overall placement using the new anatomy; do not invent human legs on a wheeled or tracked object. Make a replacement, not an additional subject. Keep all other subjects and the background unchanged. This is one still frame: preserve the current instant and do not anticipate a later action.",
+        "videoPrompt": "The left subject is a small white cottage with a dark pitched roof and a front door, performing this action: standing still with its door visible. The person subject is an adult man in a beige sweater and dark trousers, performing this action: pushing up from the chair and standing fully upright beside it, then looking toward the cottage. The right subject is a dark curved Panton-style chair, performing this action: remaining empty and stationary. Scene: A spacious sunny garden seen in a fixed full-body wide shot. A small standalone landmark occupies the left third. One adult man sits on a single chair in the right third, facing slightly toward the landmark. A clear short path connects the two, with no fences or foreground occlusion. Frame the full landmark, chair and person, including the ground. One continuous shot from a locked tripod, no cuts, zoom, pan, tilt, or camera shake. Keep all named subjects completely inside the frame with comfortable margins throughout. No extra people or duplicate subjects. Movements are visibly performed, not a frozen pose. ",
+        "sha256": "ff295c99f098e30aa127832933d3cd8cd923302de16c7f0fc312e9d4f10828a9"
+      },
+      "methods": [
+        {
+          "id": "referenceforcing",
+          "label": "Reference Forcing",
+          "clip": "media/comparisons/story02-referenceforcing.mp4",
+          "poster": "media/comparisons/story02-referenceforcing.webp",
+          "sourceStart": 12.875,
+          "eventTime": 15.875,
+          "fps": 24,
+          "sourcePath": "exp/exp21_story8_ll2/runs/story8_seed1_v2/referenceforcing/cases/STORY02/seed_1/R_RGB/video.mp4",
+          "sourceSha256": "6ddc1eabd70af05125e40a27c04204219c9adefbd6f585f0f1a00d7907622134"
+        },
+        {
+          "id": "longlive",
+          "label": "LongLive + recache",
+          "clip": "media/comparisons/story02-longlive.mp4",
+          "poster": "media/comparisons/story02-longlive.webp",
+          "sourceStart": 12.875,
+          "eventTime": 15.875,
+          "fps": 24,
+          "sourcePath": "exp/exp21_story8_ll2/runs/story8_controls_seed1_v1/ll2_baseline/cases/STORY02/seed_1/global_only/video.mp4",
+          "sourceSha256": "e0193f04d5bc380eb85544ae7c9cef95f60aa446c70892b0cd17df34302be1cd"
+        },
+        {
+          "id": "memflow",
+          "label": "MemFlow (adapted)",
+          "clip": "media/comparisons/story02-memflow.mp4",
+          "poster": "media/comparisons/story02-memflow.webp",
+          "sourceStart": 12.875,
+          "eventTime": 15.875,
+          "fps": 24,
+          "sourcePath": "exp/exp21_story8_ll2/runs/story8_memory_ll2_seed1_v2/memflow_ll2/cases/STORY02/seed_1/memflow_ll2/video.mp4",
+          "sourceSha256": "cd9108c262349b3dd6c19c3a8bfb3cfe0f2d3be84639dec40ec40390dfc01dc5"
+        },
+        {
+          "id": "iamflow",
+          "label": "IAMFlow (adapted)",
+          "clip": "media/comparisons/story02-iamflow.mp4",
+          "poster": "media/comparisons/story02-iamflow.webp",
+          "sourceStart": 12.875,
+          "eventTime": 15.875,
+          "fps": 24,
+          "sourcePath": "exp/exp21_story8_ll2/runs/story8_memory_ll2_seed1_v2/iamflow_ll2/cases/STORY02/seed_1/iamflow_ll2/video.mp4",
+          "sourceSha256": "ec7e97771e693e99bacf930451f5793c5fcfe4e14995e577f2209e0b60502116"
+        }
+      ]
+    },
+    {
+      "id": "int07",
+      "title": "Replacing the fan",
+      "family": "Interaction8",
+      "backbone": "LongLive2",
+      "event": 3,
+      "description": "The third interaction replaces the caged desk fan with an open, bladeless ring.",
+      "focus": "Look through the right-hand fan to compare the ring's interior. The chair and floor robot remain in the scene.",
+      "defaultComparison": "longlive",
+      "duration": 8.0,
+      "editOffset": 3.0,
+      "defaultStart": 0,
+      "posterOffset": 5.0,
+      "earlierEdits": [],
+      "reference": {
+        "image": "media/comparisons/int07-reference.webp",
+        "alt": "Reference photo of a slim black bladeless desk fan with an open oval ring",
+        "edit": "Image 1 is the current video frame being edited. Image 2 is the reference image. In Image 1, replace only the subject in the right third of the frame that appears as a small gray desk fan with a circular protective cage with a slim black bladeless desk fan with an upright oval loop on the existing stand from Image 2. Keep the existing low stand; replace only the fan above it and remove the old blade cage. Preserve the target's screen position and approximate scale in the current video frame, Image 1. Match its facing direction, orientation, posture, action phase and support contact where they fit the replacement's own anatomy. Use a physically valid pose and support within the same area when the new shape requires it. Use Image 2 only for identity, shape and appearance. Keep the other objects, their poses and positions, the camera, background and lighting from Image 1. Preserve the instant of the edit and leave the next movement to the video prompt.",
+        "motion": "A bright robot demonstration room with a low fixed display stand at the right and an independent movement zone on the central floor. Use a fixed low-angle wide shot showing both side displays and all floor contacts. Keep movement clear of the side displays. Maintain the composition in one continuous locked-camera shot. Keep each listed subject in frame and clearly visible, with no duplicates.\n\nObject 1: the left third of the frame; a brown tufted leather lounge chair on curved polished metal legs; remaining still.\nObject 2: the right third of the frame; a slim black bladeless desk fan with an upright oval loop on the existing stand; slowly oscillating its oval loop left and right on its stationary base.\nObject 3: the central area of the frame; a low black circular robot vacuum with a raised round sensor on top; following a small curved path entirely within the central floor and stopping.",
+        "editPrompt": "Replace only the right subject in Image 1. The current target is a small gray desk fan with a circular protective cage. Replace it with a slim black bladeless desk fan with an upright oval loop on the existing stand from Image 2. Keep the existing low stand; replace only the fan above it and remove the old blade cage. Image 1 is the current final video frame; Image 2 is the identity reference. IMPORTANT: preserve approximately the same facing direction, orientation, pose, limb placement, screen position, apparent scale and contact points as the target in Image 1. Use the new identity and body structure from Image 2, not its pose or viewing angle. For changed anatomy, preserve heading and support using the new anatomy, not obsolete limbs. For rigid objects preserve their base, facing and perspective. Match the current lighting. Replace the target rather than adding a duplicate. Preserve all other objects and the background. Do not copy the reference background, bystanders, props or camera. Preserve this instant; do not draw the next video action into this still image.",
+        "videoPrompt": "Exactly three main subjects. The left subject is a brown tufted leather lounge chair on curved polished metal legs, performing this action: remaining still. The middle subject is a low black circular robot vacuum with a raised round sensor on top, performing this action: following a small curved path entirely within the central floor and stopping. The right subject is a slim black bladeless desk fan with an upright oval loop on the existing stand, performing this action: slowly oscillating its oval loop left and right on its stationary base. Scene: A bright room used for robot demonstrations. One empty lounge chair is on the left; one desk fan stands on a low fixed stand at the right. A broad movement zone lies in the center. A locked low-angle wide camera shows all floor contacts, the whole chair and the entire fan. Movement stays in the open center, never under the chair or behind the fan. No people. One continuous shot from a locked tripod; no cuts, zoom, pan, tilt or camera shake. Keep every named subject fully inside the frame with space above, below and to the sides. No duplicate subjects or additional people. Perform the specified movement visibly.",
+        "sha256": "1b99737ba894968ebe672feb5543d177ef8e4c6895c3384a9602794f07609a5e"
+      },
+      "methods": [
+        {
+          "id": "referenceforcing",
+          "label": "Reference Forcing",
+          "clip": "media/comparisons/int07-referenceforcing.mp4",
+          "poster": "media/comparisons/int07-referenceforcing.webp",
+          "sourceStart": 12.875,
+          "eventTime": 15.875,
+          "fps": 24,
+          "sourcePath": "exp/exp22_interaction8/runs/interaction8_seed1_v1/ll2/referenceforcing/cases/INT07/seed_1/R_RGB/video.mp4",
+          "sourceSha256": "f71575b493fde428ccbae09b8cead9cfff00505adcbf67baed02be083f1f58b8"
+        },
+        {
+          "id": "longlive",
+          "label": "LongLive + recache",
+          "clip": "media/comparisons/int07-longlive.mp4",
+          "poster": "media/comparisons/int07-longlive.webp",
+          "sourceStart": 12.875,
+          "eventTime": 15.875,
+          "fps": 24,
+          "sourcePath": "exp/exp22_interaction8/runs/interaction8_seed1_v1/ll2/baseline/cases/INT07/seed_1/global_only/video.mp4",
+          "sourceSha256": "b90303c3a459ea15e444fc0ac45623ab2e374c0dc974f8de65021f8da94a51a6"
+        },
+        {
+          "id": "memflow",
+          "label": "MemFlow (adapted)",
+          "clip": "media/comparisons/int07-memflow.mp4",
+          "poster": "media/comparisons/int07-memflow.webp",
+          "sourceStart": 12.875,
+          "eventTime": 15.875,
+          "fps": 24,
+          "sourcePath": "exp/exp22_interaction8/runs/interaction8_seed1_v1/ll2/memflow/cases/INT07/seed_1/memflow_ll2/video.mp4",
+          "sourceSha256": "6907a3c92e6e735fb25aec7a7141fc5759350c1e44ef23948956ec547671f410"
+        },
+        {
+          "id": "iamflow",
+          "label": "IAMFlow (adapted)",
+          "clip": "media/comparisons/int07-iamflow.mp4",
+          "poster": "media/comparisons/int07-iamflow.webp",
+          "sourceStart": 12.875,
+          "eventTime": 15.875,
+          "fps": 24,
+          "sourcePath": "exp/exp22_interaction8/runs/interaction8_seed1_v1/ll2/iamflow/cases/INT07/seed_1/iamflow_ll2/video.mp4",
+          "sourceSha256": "69cb0c4df97da6c5a1a293aea86a5ceb96468c9299332e78510f448c5a8acd47"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,850 @@
+[
+  {
+    "id": "demo_1",
+    "initialPrompt": "A spacious, sunny garden in a full-body wide view. The landmark occupies the left third and a single chair sits in the right third. A short clear path connects the two. Frame the complete landmark, chair, person and ground without foreground occlusion. Maintain the composition in one continuous locked-camera shot. Keep each listed subject in frame and clearly visible, with no duplicates.\n\nObject 1: on the landmark footprint in the left third of the frame; a small flowering cherry tree; gently swaying its branches in the breeze while rooted in place.\nObject 2: on the chair in the right third of the frame; an adult man in a beige sweater and dark trousers; sitting upright on the right chair with his hands on his knees.\nObject 3: on the ground in the right third of the frame; a simple wooden chair; remaining still and supporting the seated person.",
+    "events": [
+      {
+        "round": 1,
+        "requestedTime": 5.0,
+        "image": "media/v3-rollouts/story02-01-image.webp",
+        "label": "Replace the cherry tree with a maple",
+        "editPrompt": "In Image 1, replace only a small flowering cherry tree on the landmark footprint in the left third of the frame with a small broad-canopied maple tree from the reference image, Image 2. Preserve the target's screen position and approximate scale in the current video frame, Image 1. Match its facing direction, orientation, posture, action phase and support contact where they fit the replacement's own anatomy. Use a physically valid pose and support within the same area when the new shape requires it. Use Image 2 only for identity, shape and appearance. Keep the other objects, their poses and positions, the camera, background and lighting from Image 1. Preserve the instant of the edit and leave the next movement to the video prompt.",
+        "videoPrompt": "A spacious, sunny garden in a full-body wide view. The landmark occupies the left third and a single chair sits in the right third. A short clear path connects the two. Frame the complete landmark, chair, person and ground without foreground occlusion. Maintain the composition in one continuous locked-camera shot. Keep each listed subject in frame and clearly visible, with no duplicates.\n\nObject 1: on the landmark footprint in the left third of the frame; a small broad-canopied maple tree; gently swaying its leaves while rooted in place.\nObject 2: on the chair in the right third of the frame; an adult man in a beige sweater and dark trousers; remaining seated and slowly looking up toward the tree.\nObject 3: on the ground in the right third of the frame; a simple wooden chair; remaining still under the seated person."
+      },
+      {
+        "round": 2,
+        "requestedTime": 10.0,
+        "image": "media/v3-rollouts/story02-02-image.webp",
+        "label": "Replace the chair",
+        "editPrompt": "In Image 1, replace only a simple wooden chair on the ground in the right third of the frame with a dark curved Panton-style chair from the reference image, Image 2. Fit the seat beneath the existing hips and preserve the seated person, floor contact and support height. Preserve the target's screen position and approximate scale in the current video frame, Image 1. Match its facing direction, orientation, posture, action phase and support contact where they fit the replacement's own anatomy. Use a physically valid pose and support within the same area when the new shape requires it. Use Image 2 only for identity, shape and appearance. Keep the other objects, their poses and positions, the camera, background and lighting from Image 1. Preserve the instant of the edit and leave the next movement to the video prompt.",
+        "videoPrompt": "A spacious, sunny garden in a full-body wide view. The landmark occupies the left third and a single chair sits in the right third. A short clear path connects the two. Frame the complete landmark, chair, person and ground without foreground occlusion. Maintain the composition in one continuous locked-camera shot. Keep each listed subject in frame and clearly visible, with no duplicates.\n\nObject 1: on the landmark footprint in the left third of the frame; a small broad-canopied maple tree; gently swaying its leaves.\nObject 2: on the chair in the right third of the frame; an adult man in a beige sweater and dark trousers; remaining seated and resting both hands on his knees.\nObject 3: on the ground in the right third of the frame; a dark curved Panton-style chair; remaining still under the seated person."
+      },
+      {
+        "round": 3,
+        "requestedTime": 15.0,
+        "image": "media/v3-rollouts/story02-03-image.webp",
+        "label": "Replace the maple with a cottage",
+        "editPrompt": "In Image 1, replace only a small broad-canopied maple tree on the landmark footprint in the left third of the frame with a small white cottage with a dark pitched roof and a front door from the reference image, Image 2. The cottage occupies the former tree footprint; keep its entire roof and doorway visible and do not keep the tree. Preserve the target's screen position and approximate scale in the current video frame, Image 1. Match its facing direction, orientation, posture, action phase and support contact where they fit the replacement's own anatomy. Use a physically valid pose and support within the same area when the new shape requires it. Use Image 2 only for identity, shape and appearance. Keep the other objects, their poses and positions, the camera, background and lighting from Image 1. Preserve the instant of the edit and leave the next movement to the video prompt.",
+        "videoPrompt": "A spacious, sunny garden in a full-body wide view. The landmark occupies the left third and a single chair sits in the right third. A short clear path connects the two. Frame the complete landmark, chair, person and ground without foreground occlusion. Maintain the composition in one continuous locked-camera shot. Keep each listed subject in frame and clearly visible, with no duplicates.\n\nObject 1: on the landmark footprint in the left third of the frame; a small white cottage with a dark pitched roof and a front door; standing still with its door visible.\nObject 2: on or immediately beside the chair in the right third of the frame; an adult man in a beige sweater and dark trousers; pushing up from the chair and standing fully upright beside it, then looking toward the cottage.\nObject 3: on the ground in the right third of the frame; a dark curved Panton-style chair; remaining empty and stationary."
+      },
+      {
+        "round": 4,
+        "requestedTime": 20.0,
+        "image": "media/v3-rollouts/story02-04-image.webp",
+        "label": "Replace the visitor",
+        "editPrompt": "In Image 1, replace only an adult man in a beige sweater and dark trousers on or immediately beside the chair in the right third of the frame with an adult man in a silver-gray suit and black beanie from the reference image, Image 2. Preserve the target's screen position and approximate scale in the current video frame, Image 1. Match its facing direction, orientation, posture, action phase and support contact where they fit the replacement's own anatomy. Use a physically valid pose and support within the same area when the new shape requires it. Use Image 2 only for identity, shape and appearance. Keep the other objects, their poses and positions, the camera, background and lighting from Image 1. Preserve the instant of the edit and leave the next movement to the video prompt.",
+        "videoPrompt": "A spacious, sunny garden in a full-body wide view. The landmark occupies the left third and a single chair sits in the right third. A short clear path connects the two. Frame the complete landmark, chair, person and ground without foreground occlusion. Maintain the composition in one continuous locked-camera shot. Keep each listed subject in frame and clearly visible, with no duplicates.\n\nObject 1: on the landmark footprint in the left third of the frame; a small white cottage with a dark pitched roof and a front door; standing still.\nObject 2: on the clear path from the right-side chair toward the left-side cottage; an adult man in a silver-gray suit and black beanie; walking three slow steps along the path toward the cottage, then stopping outside the door while still fully visible.\nObject 3: on the ground in the right third of the frame; a dark curved Panton-style chair; remaining empty at its original position."
+      }
+    ],
+    "methods": {
+      "longlive": {
+        "duration": 29.208333333333332,
+        "width": 1280,
+        "height": 704,
+        "fps": 24,
+        "poster": "media/v3-rollouts/story02-longlive-poster.webp",
+        "events": [
+          {
+            "round": 1,
+            "time": 5.208333333333333,
+            "before": "media/v3-rollouts/story02-longlive-01-before.webp",
+            "edited": "media/v3-rollouts/story02-longlive-01-edited.webp"
+          },
+          {
+            "round": 2,
+            "time": 10.541666666666666,
+            "before": "media/v3-rollouts/story02-longlive-02-before.webp",
+            "edited": "media/v3-rollouts/story02-longlive-02-edited.webp"
+          },
+          {
+            "round": 3,
+            "time": 15.875,
+            "before": "media/v3-rollouts/story02-longlive-03-before.webp",
+            "edited": "media/v3-rollouts/story02-longlive-03-edited.webp"
+          },
+          {
+            "round": 4,
+            "time": 21.208333333333332,
+            "before": "media/v3-rollouts/story02-longlive-04-before.webp",
+            "edited": "media/v3-rollouts/story02-longlive-04-edited.webp"
+          }
+        ],
+        "preview": "media/v3-rollouts/demo_1_longlive.mp4"
+      },
+      "memflow": {
+        "duration": 29.208333333333332,
+        "width": 1280,
+        "height": 704,
+        "fps": 24,
+        "poster": "media/v3-rollouts/story02-memflow-poster.webp",
+        "events": [
+          {
+            "round": 1,
+            "time": 5.208333333333333,
+            "before": "media/v3-rollouts/story02-memflow-01-before.webp",
+            "edited": "media/v3-rollouts/story02-memflow-01-edited.webp"
+          },
+          {
+            "round": 2,
+            "time": 10.541666666666666,
+            "before": "media/v3-rollouts/story02-memflow-02-before.webp",
+            "edited": "media/v3-rollouts/story02-memflow-02-edited.webp"
+          },
+          {
+            "round": 3,
+            "time": 15.875,
+            "before": "media/v3-rollouts/story02-memflow-03-before.webp",
+            "edited": "media/v3-rollouts/story02-memflow-03-edited.webp"
+          },
+          {
+            "round": 4,
+            "time": 21.208333333333332,
+            "before": "media/v3-rollouts/story02-memflow-04-before.webp",
+            "edited": "media/v3-rollouts/story02-memflow-04-edited.webp"
+          }
+        ],
+        "preview": "media/v3-rollouts/demo_1_memflow.mp4"
+      },
+      "iamflow": {
+        "duration": 29.208333333333332,
+        "width": 1280,
+        "height": 704,
+        "fps": 24,
+        "poster": "media/v3-rollouts/story02-iamflow-poster.webp",
+        "events": [
+          {
+            "round": 1,
+            "time": 5.208333333333333,
+            "before": "media/v3-rollouts/story02-iamflow-01-before.webp",
+            "edited": "media/v3-rollouts/story02-iamflow-01-edited.webp"
+          },
+          {
+            "round": 2,
+            "time": 10.541666666666666,
+            "before": "media/v3-rollouts/story02-iamflow-02-before.webp",
+            "edited": "media/v3-rollouts/story02-iamflow-02-edited.webp"
+          },
+          {
+            "round": 3,
+            "time": 15.875,
+            "before": "media/v3-rollouts/story02-iamflow-03-before.webp",
+            "edited": "media/v3-rollouts/story02-iamflow-03-edited.webp"
+          },
+          {
+            "round": 4,
+            "time": 21.208333333333332,
+            "before": "media/v3-rollouts/story02-iamflow-04-before.webp",
+            "edited": "media/v3-rollouts/story02-iamflow-04-edited.webp"
+          }
+        ],
+        "preview": "media/v3-rollouts/demo_1_iamflow.mp4"
+      },
+      "referenceforcing": {
+        "duration": 29.208333333333332,
+        "width": 1280,
+        "height": 704,
+        "fps": 24,
+        "poster": "media/v3-rollouts/story02-poster.webp",
+        "events": [
+          {
+            "round": 1,
+            "time": 5.208333333333333,
+            "before": "media/v3-rollouts/story02-01-before.webp",
+            "edited": "media/v3-rollouts/story02-01-edited.webp"
+          },
+          {
+            "round": 2,
+            "time": 10.541666666666666,
+            "before": "media/v3-rollouts/story02-02-before.webp",
+            "edited": "media/v3-rollouts/story02-02-edited.webp"
+          },
+          {
+            "round": 3,
+            "time": 15.875,
+            "before": "media/v3-rollouts/story02-03-before.webp",
+            "edited": "media/v3-rollouts/story02-03-edited.webp"
+          },
+          {
+            "round": 4,
+            "time": 21.208333333333332,
+            "before": "media/v3-rollouts/story02-04-before.webp",
+            "edited": "media/v3-rollouts/story02-04-edited.webp"
+          }
+        ],
+        "preview": "media/v3-rollouts/demo_1_referenceforcing.mp4"
+      }
+    }
+  },
+  {
+    "id": "demo_2",
+    "initialPrompt": "A bright uncluttered living room with a low stand at the left and a seat area at the right. Use a fixed full-body wide shot showing the central floor and a clear two-step path to the seat. Keep the unoccupied central area clear until an introduction. Maintain the composition in one continuous locked-camera shot. Keep each listed subject in frame and clearly visible, with no duplicates.\n\nObject 1: the left third of the frame; a leafy green rubber plant in a black pot; remaining stationary.\nObject 2: the right third of the frame; a plain gray upholstered armchair; remaining empty and still.",
+    "events": [
+      {
+        "round": 1,
+        "requestedTime": 5.0,
+        "image": "media/v3-rollouts/int03-01-image.webp",
+        "label": "Add the visitor",
+        "editPrompt": "Image 1 is the current video frame being edited. Image 2 is the reference image. Add an adult man in a black leather jacket, dark jeans and a black knit beanie from Image 2 to the empty central area in Image 1. Place him upright in the empty center, facing slightly right, hands empty at his sides. Do not copy the reference microphone. Use the specified starting pose and facing for the scene in Image 1. Use Image 2 only for identity, shape and visible appearance. Match the scene's perspective, lighting and ground plane; retain the other subjects at their current positions and poses. Preserve the instant and leave subsequent motion to the video prompt.",
+        "videoPrompt": "A bright uncluttered living room with a low stand at the left and a seat area at the right. Use a fixed full-body wide shot showing the central floor and a clear two-step path to the seat. Maintain the composition in one continuous locked-camera shot. Keep each listed subject in frame and clearly visible, with no duplicates.\n\nObject 1: the left third of the frame; a leafy green rubber plant in a black pot; remaining stationary.\nObject 2: the right third of the frame; a plain gray upholstered armchair; remaining empty and still.\nObject 3: the central area of the frame; an adult man in a black leather jacket, dark jeans and a black knit beanie; standing in the center and slowly turning his head toward the right chair."
+      },
+      {
+        "round": 2,
+        "requestedTime": 10.0,
+        "image": "media/v3-rollouts/int03-02-image.webp",
+        "label": "Replace the armchair",
+        "editPrompt": "Image 1 is the current video frame being edited. Image 2 is the reference image. In Image 1, replace only the subject in the right third of the frame that appears as a plain gray upholstered armchair with a beige button-tufted upholstered armchair with curved wooden legs and arms from Image 2. Preserve the current seat height, chair heading and floor contact. Keep the person at his current instant, not already seated. Preserve the target's screen position and approximate scale in the current video frame, Image 1. Match its facing direction, orientation, posture, action phase and support contact where they fit the replacement's own anatomy. Use a physically valid pose and support within the same area when the new shape requires it. Use Image 2 only for identity, shape and appearance. Keep the other objects, their poses and positions, the camera, background and lighting from Image 1. Preserve the instant of the edit and leave the next movement to the video prompt.",
+        "videoPrompt": "A bright uncluttered living room with a low stand at the left and a seat area at the right. Use a fixed full-body wide shot showing the central floor and a clear two-step path to the seat. Maintain the composition in one continuous locked-camera shot. Keep each listed subject in frame and clearly visible, with no duplicates.\n\nObject 1: the left third of the frame; a leafy green rubber plant in a black pot; remaining stationary.\nObject 2: the right third of the frame; a beige button-tufted upholstered armchair with curved wooden legs and arms; remaining fixed in place and supporting the seated man.\nObject 3: the central floor and the short path toward the seat at frame right; an adult man in a black leather jacket, dark jeans and a black knit beanie; taking two short steps to the right chair, turning and lowering his hips onto its seat, then sitting upright with both feet on the floor."
+      },
+      {
+        "round": 3,
+        "requestedTime": 15.0,
+        "image": "media/v3-rollouts/int03-03-image.webp",
+        "label": "Replace the plant",
+        "editPrompt": "Image 1 is the current video frame being edited. Image 2 is the reference image. In Image 1, replace only the subject in the left third of the frame that appears as a leafy green rubber plant in a black pot with a potted purple orchid with broad green leaves in a black pot from Image 2. Preserve the target's screen position and approximate scale in the current video frame, Image 1. Match its facing direction, orientation, posture, action phase and support contact where they fit the replacement's own anatomy. Use a physically valid pose and support within the same area when the new shape requires it. Use Image 2 only for identity, shape and appearance. Keep the other objects, their poses and positions, the camera, background and lighting from Image 1. Preserve the instant of the edit and leave the next movement to the video prompt.",
+        "videoPrompt": "A bright uncluttered living room with a low stand at the left and a seat area at the right. Use a fixed full-body wide shot showing the central floor and a clear two-step path to the seat. Maintain the composition in one continuous locked-camera shot. Keep each listed subject in frame and clearly visible, with no duplicates.\n\nObject 1: the left third of the frame; a potted purple orchid with broad green leaves in a black pot; remaining stationary.\nObject 2: the right third of the frame; a beige button-tufted upholstered armchair with curved wooden legs and arms; remaining empty in its original position.\nObject 3: beside the seat at frame right and on the short path back to center; an adult man in a black leather jacket, dark jeans and a black knit beanie; pushing up from the chair, standing fully upright beside it, then returning one small step toward the center."
+      },
+      {
+        "round": 4,
+        "requestedTime": 20.0,
+        "image": "media/v3-rollouts/int03-04-image.webp",
+        "label": "Replace the visitor",
+        "editPrompt": "Image 1 is the current video frame being edited. Image 2 is the reference image. In Image 1, replace only the subject along the short path from the right-hand seat back toward the frame center that appears as an adult man in a black leather jacket, dark jeans and a black knit beanie with an adult man in a white jacket and white trousers with a dark purple baseball cap from Image 2. Preserve the target's screen position and approximate scale in the current video frame, Image 1. Match its facing direction, orientation, posture, action phase and support contact where they fit the replacement's own anatomy. Use a physically valid pose and support within the same area when the new shape requires it. Use Image 2 only for identity, shape and appearance. Keep the other objects, their poses and positions, the camera, background and lighting from Image 1. Preserve the instant of the edit and leave the next movement to the video prompt.",
+        "videoPrompt": "A bright uncluttered living room with a low stand at the left and a seat area at the right. Use a fixed full-body wide shot showing the central floor and a clear two-step path to the seat. Maintain the composition in one continuous locked-camera shot. Keep each listed subject in frame and clearly visible, with no duplicates.\n\nObject 1: the left third of the frame; a potted purple orchid with broad green leaves in a black pot; remaining stationary.\nObject 2: the right third of the frame; a beige button-tufted upholstered armchair with curved wooden legs and arms; remaining empty and still.\nObject 3: the central area of the frame; an adult man in a white jacket and white trousers with a dark purple baseball cap; taking two small side steps on the central floor and then slowly waving his right hand."
+      }
+    ],
+    "methods": {
+      "longlive": {
+        "duration": 29.208333333333332,
+        "width": 1280,
+        "height": 704,
+        "fps": 24,
+        "poster": "media/v3-rollouts/int03-longlive-poster.webp",
+        "events": [
+          {
+            "round": 1,
+            "time": 5.208333333333333,
+            "before": "media/v3-rollouts/int03-longlive-01-before.webp",
+            "edited": "media/v3-rollouts/int03-longlive-01-edited.webp"
+          },
+          {
+            "round": 2,
+            "time": 10.541666666666666,
+            "before": "media/v3-rollouts/int03-longlive-02-before.webp",
+            "edited": "media/v3-rollouts/int03-longlive-02-edited.webp"
+          },
+          {
+            "round": 3,
+            "time": 15.875,
+            "before": "media/v3-rollouts/int03-longlive-03-before.webp",
+            "edited": "media/v3-rollouts/int03-longlive-03-edited.webp"
+          },
+          {
+            "round": 4,
+            "time": 21.208333333333332,
+            "before": "media/v3-rollouts/int03-longlive-04-before.webp",
+            "edited": "media/v3-rollouts/int03-longlive-04-edited.webp"
+          }
+        ],
+        "preview": "media/v3-rollouts/demo_2_longlive.mp4"
+      },
+      "memflow": {
+        "duration": 29.208333333333332,
+        "width": 1280,
+        "height": 704,
+        "fps": 24,
+        "poster": "media/v3-rollouts/int03-memflow-poster.webp",
+        "events": [
+          {
+            "round": 1,
+            "time": 5.208333333333333,
+            "before": "media/v3-rollouts/int03-memflow-01-before.webp",
+            "edited": "media/v3-rollouts/int03-memflow-01-edited.webp"
+          },
+          {
+            "round": 2,
+            "time": 10.541666666666666,
+            "before": "media/v3-rollouts/int03-memflow-02-before.webp",
+            "edited": "media/v3-rollouts/int03-memflow-02-edited.webp"
+          },
+          {
+            "round": 3,
+            "time": 15.875,
+            "before": "media/v3-rollouts/int03-memflow-03-before.webp",
+            "edited": "media/v3-rollouts/int03-memflow-03-edited.webp"
+          },
+          {
+            "round": 4,
+            "time": 21.208333333333332,
+            "before": "media/v3-rollouts/int03-memflow-04-before.webp",
+            "edited": "media/v3-rollouts/int03-memflow-04-edited.webp"
+          }
+        ],
+        "preview": "media/v3-rollouts/demo_2_memflow.mp4"
+      },
+      "iamflow": {
+        "duration": 29.208333333333332,
+        "width": 1280,
+        "height": 704,
+        "fps": 24,
+        "poster": "media/v3-rollouts/int03-iamflow-poster.webp",
+        "events": [
+          {
+            "round": 1,
+            "time": 5.208333333333333,
+            "before": "media/v3-rollouts/int03-iamflow-01-before.webp",
+            "edited": "media/v3-rollouts/int03-iamflow-01-edited.webp"
+          },
+          {
+            "round": 2,
+            "time": 10.541666666666666,
+            "before": "media/v3-rollouts/int03-iamflow-02-before.webp",
+            "edited": "media/v3-rollouts/int03-iamflow-02-edited.webp"
+          },
+          {
+            "round": 3,
+            "time": 15.875,
+            "before": "media/v3-rollouts/int03-iamflow-03-before.webp",
+            "edited": "media/v3-rollouts/int03-iamflow-03-edited.webp"
+          },
+          {
+            "round": 4,
+            "time": 21.208333333333332,
+            "before": "media/v3-rollouts/int03-iamflow-04-before.webp",
+            "edited": "media/v3-rollouts/int03-iamflow-04-edited.webp"
+          }
+        ],
+        "preview": "media/v3-rollouts/demo_2_iamflow.mp4"
+      },
+      "referenceforcing": {
+        "duration": 29.208333333333332,
+        "width": 1280,
+        "height": 704,
+        "fps": 24,
+        "poster": "media/v3-rollouts/int03-poster.webp",
+        "events": [
+          {
+            "round": 1,
+            "time": 5.208333333333333,
+            "before": "media/v3-rollouts/int03-01-before.webp",
+            "edited": "media/v3-rollouts/int03-01-edited.webp"
+          },
+          {
+            "round": 2,
+            "time": 10.541666666666666,
+            "before": "media/v3-rollouts/int03-02-before.webp",
+            "edited": "media/v3-rollouts/int03-02-edited.webp"
+          },
+          {
+            "round": 3,
+            "time": 15.875,
+            "before": "media/v3-rollouts/int03-03-before.webp",
+            "edited": "media/v3-rollouts/int03-03-edited.webp"
+          },
+          {
+            "round": 4,
+            "time": 21.208333333333332,
+            "before": "media/v3-rollouts/int03-04-before.webp",
+            "edited": "media/v3-rollouts/int03-04-edited.webp"
+          }
+        ],
+        "preview": "media/v3-rollouts/demo_2_referenceforcing.mp4"
+      }
+    }
+  },
+  {
+    "id": "demo_3",
+    "initialPrompt": "A quiet pond bank with a stone planter location at the left and a small display area at the right. Use a fixed low eye-level wide shot showing the dry central movement patch and generous headroom. The pond remains a background strip and all action stays on dry ground. Keep the unoccupied central area clear until an introduction. Maintain the composition in one continuous locked-camera shot. Keep each listed subject in frame and clearly visible, with no duplicates.\n\nObject 1: the left third of the frame; a low stone planter containing a round leafy shrub; gently moving its leaves in a light breeze.\nObject 2: the right third of the frame; a low flat gray rock; remaining still.",
+    "events": [
+      {
+        "round": 1,
+        "requestedTime": 5.0,
+        "image": "media/v3-rollouts/int05-01-image.webp",
+        "label": "Add the flamingo",
+        "editPrompt": "Image 1 is the current video frame being edited. Image 2 is the reference image. Add a pink flamingo with long thin legs, a curved neck and a black-tipped bill from Image 2 to the empty central area in Image 1. Place one full-body flamingo upright on the empty central dry ground facing slightly left. Both feet are grounded and wings folded; do not put it in the reference water. Use the specified starting pose and facing for the scene in Image 1. Use Image 2 only for identity, shape and visible appearance. Match the scene's perspective, lighting and ground plane; retain the other subjects at their current positions and poses. Preserve the instant and leave subsequent motion to the video prompt.",
+        "videoPrompt": "A quiet pond bank with a stone planter location at the left and a small display area at the right. Use a fixed low eye-level wide shot showing the dry central movement patch and generous headroom. The pond remains a background strip and all action stays on dry ground. Maintain the composition in one continuous locked-camera shot. Keep each listed subject in frame and clearly visible, with no duplicates.\n\nObject 1: the left third of the frame; a low stone planter containing a round leafy shrub; gently moving its leaves.\nObject 2: the right third of the frame; a low flat gray rock; remaining still.\nObject 3: the central area of the frame; a pink flamingo with long thin legs, a curved neck and a black-tipped bill; standing on both legs and slowly turning its curved neck toward the left."
+      },
+      {
+        "round": 2,
+        "requestedTime": 10.0,
+        "image": "media/v3-rollouts/int05-02-image.webp",
+        "label": "Replace the shrub with a blue spruce",
+        "editPrompt": "Image 1 is the current video frame being edited. Image 2 is the reference image. In Image 1, replace only the subject in the left third of the frame that appears as a low stone planter containing a round leafy shrub with a miniature blue spruce with dense blue-green needles in the existing low stone planter from Image 2. Replace only the plant within the existing planter; scale the whole spruce to fit the left space. Preserve the target's screen position and approximate scale in the current video frame, Image 1. Match its facing direction, orientation, posture, action phase and support contact where they fit the replacement's own anatomy. Use a physically valid pose and support within the same area when the new shape requires it. Use Image 2 only for identity, shape and appearance. Keep the other objects, their poses and positions, the camera, background and lighting from Image 1. Preserve the instant of the edit and leave the next movement to the video prompt.",
+        "videoPrompt": "A quiet pond bank with a stone planter location at the left and a small display area at the right. Use a fixed low eye-level wide shot showing the dry central movement patch and generous headroom. The pond remains a background strip and all action stays on dry ground. Maintain the composition in one continuous locked-camera shot. Keep each listed subject in frame and clearly visible, with no duplicates.\n\nObject 1: the left third of the frame; a miniature blue spruce with dense blue-green needles in the existing low stone planter; gently moving its branch tips.\nObject 2: the right third of the frame; a low flat gray rock; remaining still.\nObject 3: the central area of the frame; a pink flamingo with long thin legs, a curved neck and a black-tipped bill; opening both wings broadly and then folding them while both feet stay planted."
+      },
+      {
+        "round": 3,
+        "requestedTime": 15.0,
+        "image": "media/v3-rollouts/int05-03-image.webp",
+        "label": "Replace the flamingo with a swan",
+        "editPrompt": "Image 1 is the current video frame being edited. Image 2 is the reference image. In Image 1, replace only the subject in the central area of the frame that appears as a pink flamingo with long thin legs, a curved neck and a black-tipped bill with a white swan with a long curved neck, orange bill and black facial markings from Image 2. Use swan anatomy with short legs and a broad body, preserving ground placement and facing; remove the flamingo long legs. No snow from the reference. Preserve the target's screen position and approximate scale in the current video frame, Image 1. Match its facing direction, orientation, posture, action phase and support contact where they fit the replacement's own anatomy. Use a physically valid pose and support within the same area when the new shape requires it. Use Image 2 only for identity, shape and appearance. Keep the other objects, their poses and positions, the camera, background and lighting from Image 1. Preserve the instant of the edit and leave the next movement to the video prompt.",
+        "videoPrompt": "A quiet pond bank with a stone planter location at the left and a small display area at the right. Use a fixed low eye-level wide shot showing the dry central movement patch and generous headroom. The pond remains a background strip and all action stays on dry ground. Maintain the composition in one continuous locked-camera shot. Keep each listed subject in frame and clearly visible, with no duplicates.\n\nObject 1: the left third of the frame; a miniature blue spruce with dense blue-green needles in the existing low stone planter; gently moving its branch tips.\nObject 2: the right third of the frame; a low flat gray rock; remaining still.\nObject 3: the central area of the frame; a white swan with a long curved neck, orange bill and black facial markings; lowering its neck toward the dry ground and pecking gently, then lifting its head."
+      },
+      {
+        "round": 4,
+        "requestedTime": 20.0,
+        "image": "media/v3-rollouts/int05-04-image.webp",
+        "label": "Replace the rock with a lantern",
+        "editPrompt": "Image 1 is the current video frame being edited. Image 2 is the reference image. In Image 1, replace only the subject in the right third of the frame that appears as a low flat gray rock with a dark bronze ornamental lantern with patterned glass panels and a warm steady light from Image 2. Place the lantern base securely on the former rock location, fully visible and smaller than the bird. Preserve the target's screen position and approximate scale in the current video frame, Image 1. Match its facing direction, orientation, posture, action phase and support contact where they fit the replacement's own anatomy. Use a physically valid pose and support within the same area when the new shape requires it. Use Image 2 only for identity, shape and appearance. Keep the other objects, their poses and positions, the camera, background and lighting from Image 1. Preserve the instant of the edit and leave the next movement to the video prompt.",
+        "videoPrompt": "A quiet pond bank with a stone planter location at the left and a small display area at the right. Use a fixed low eye-level wide shot showing the dry central movement patch and generous headroom. The pond remains a background strip and all action stays on dry ground. Maintain the composition in one continuous locked-camera shot. Keep each listed subject in frame and clearly visible, with no duplicates.\n\nObject 1: the left third of the frame; a miniature blue spruce with dense blue-green needles in the existing low stone planter; gently moving its branch tips.\nObject 2: the right third of the frame; a dark bronze ornamental lantern with patterned glass panels and a warm steady light; remaining upright and stationary.\nObject 3: the central area of the frame; a white swan with a long curved neck, orange bill and black facial markings; walking two short waddling steps on the central bank and slowly turning a quarter turn."
+      }
+    ],
+    "methods": {
+      "longlive": {
+        "duration": 29.8125,
+        "width": 832,
+        "height": 480,
+        "fps": 16,
+        "poster": "media/v3-rollouts/int05-longlive-poster.webp",
+        "events": [
+          {
+            "round": 1,
+            "time": 5.0625,
+            "before": "media/v3-rollouts/int05-longlive-01-before.webp",
+            "edited": "media/v3-rollouts/int05-longlive-01-edited.webp"
+          },
+          {
+            "round": 2,
+            "time": 10.3125,
+            "before": "media/v3-rollouts/int05-longlive-02-before.webp",
+            "edited": "media/v3-rollouts/int05-longlive-02-edited.webp"
+          },
+          {
+            "round": 3,
+            "time": 15.5625,
+            "before": "media/v3-rollouts/int05-longlive-03-before.webp",
+            "edited": "media/v3-rollouts/int05-longlive-03-edited.webp"
+          },
+          {
+            "round": 4,
+            "time": 20.0625,
+            "before": "media/v3-rollouts/int05-longlive-04-before.webp",
+            "edited": "media/v3-rollouts/int05-longlive-04-edited.webp"
+          }
+        ],
+        "preview": "media/v3-rollouts/demo_3_longlive.mp4"
+      },
+      "memflow": {
+        "duration": 29.8125,
+        "width": 832,
+        "height": 480,
+        "fps": 16,
+        "poster": "media/v3-rollouts/int05-memflow-poster.webp",
+        "events": [
+          {
+            "round": 1,
+            "time": 5.0625,
+            "before": "media/v3-rollouts/int05-memflow-01-before.webp",
+            "edited": "media/v3-rollouts/int05-memflow-01-edited.webp"
+          },
+          {
+            "round": 2,
+            "time": 10.3125,
+            "before": "media/v3-rollouts/int05-memflow-02-before.webp",
+            "edited": "media/v3-rollouts/int05-memflow-02-edited.webp"
+          },
+          {
+            "round": 3,
+            "time": 15.5625,
+            "before": "media/v3-rollouts/int05-memflow-03-before.webp",
+            "edited": "media/v3-rollouts/int05-memflow-03-edited.webp"
+          },
+          {
+            "round": 4,
+            "time": 20.0625,
+            "before": "media/v3-rollouts/int05-memflow-04-before.webp",
+            "edited": "media/v3-rollouts/int05-memflow-04-edited.webp"
+          }
+        ],
+        "preview": "media/v3-rollouts/demo_3_memflow.mp4"
+      },
+      "iamflow": {
+        "duration": 29.8125,
+        "width": 832,
+        "height": 480,
+        "fps": 16,
+        "poster": "media/v3-rollouts/int05-iamflow-poster.webp",
+        "events": [
+          {
+            "round": 1,
+            "time": 5.0625,
+            "before": "media/v3-rollouts/int05-iamflow-01-before.webp",
+            "edited": "media/v3-rollouts/int05-iamflow-01-edited.webp"
+          },
+          {
+            "round": 2,
+            "time": 10.3125,
+            "before": "media/v3-rollouts/int05-iamflow-02-before.webp",
+            "edited": "media/v3-rollouts/int05-iamflow-02-edited.webp"
+          },
+          {
+            "round": 3,
+            "time": 15.5625,
+            "before": "media/v3-rollouts/int05-iamflow-03-before.webp",
+            "edited": "media/v3-rollouts/int05-iamflow-03-edited.webp"
+          },
+          {
+            "round": 4,
+            "time": 20.0625,
+            "before": "media/v3-rollouts/int05-iamflow-04-before.webp",
+            "edited": "media/v3-rollouts/int05-iamflow-04-edited.webp"
+          }
+        ],
+        "preview": "media/v3-rollouts/demo_3_iamflow.mp4"
+      },
+      "referenceforcing": {
+        "duration": 29.8125,
+        "width": 832,
+        "height": 480,
+        "fps": 16,
+        "poster": "media/v3-rollouts/int05-poster.webp",
+        "events": [
+          {
+            "round": 1,
+            "time": 5.0625,
+            "before": "media/v3-rollouts/int05-01-before.webp",
+            "edited": "media/v3-rollouts/int05-01-edited.webp"
+          },
+          {
+            "round": 2,
+            "time": 10.3125,
+            "before": "media/v3-rollouts/int05-02-before.webp",
+            "edited": "media/v3-rollouts/int05-02-edited.webp"
+          },
+          {
+            "round": 3,
+            "time": 15.5625,
+            "before": "media/v3-rollouts/int05-03-before.webp",
+            "edited": "media/v3-rollouts/int05-03-edited.webp"
+          },
+          {
+            "round": 4,
+            "time": 20.0625,
+            "before": "media/v3-rollouts/int05-04-before.webp",
+            "edited": "media/v3-rollouts/int05-04-edited.webp"
+          }
+        ],
+        "preview": "media/v3-rollouts/demo_3_referenceforcing.mp4"
+      }
+    }
+  },
+  {
+    "id": "demo_4",
+    "initialPrompt": "A model railway table with one short straight track at the left, a building footprint at the right and a broad tabletop lane between them. Use a fixed low three-quarter wide shot that keeps the whole track and lane visible. Keep all subjects at miniature scale. Keep the unoccupied central area clear until an introduction. Maintain the composition in one continuous locked-camera shot. Keep each listed subject in frame and clearly visible, with no duplicates.\n\nObject 1: the left third of the frame; a small blue toy locomotive on the left track; remaining stationary on the track.\nObject 2: the right third of the frame; a simple white model station with a flat roof; remaining still.",
+    "events": [
+      {
+        "round": 1,
+        "requestedTime": 5.0,
+        "image": "media/v3-rollouts/int06-01-image.webp",
+        "label": "Add the robot",
+        "editPrompt": "Image 1 is the current video frame being edited. Image 2 is the reference image. Add a small silver humanoid toy robot with a black screen face, two arms and two legs from Image 2 to the empty central area in Image 1. Place it upright in the empty central lane facing the camera, arms down and both feet grounded, no taller than the model station. Use the specified starting pose and facing for the scene in Image 1. Use Image 2 only for identity, shape and visible appearance. Match the scene's perspective, lighting and ground plane; retain the other subjects at their current positions and poses. Preserve the instant and leave subsequent motion to the video prompt.",
+        "videoPrompt": "A model railway table with one short straight track at the left, a building footprint at the right and a broad tabletop lane between them. Use a fixed low three-quarter wide shot that keeps the whole track and lane visible. Keep all subjects at miniature scale. Maintain the composition in one continuous locked-camera shot. Keep each listed subject in frame and clearly visible, with no duplicates.\n\nObject 1: the left third of the frame; a small blue toy locomotive on the left track; remaining stationary.\nObject 2: the right third of the frame; a simple white model station with a flat roof; remaining still.\nObject 3: the central area of the frame; a small silver humanoid toy robot with a black screen face, two arms and two legs; raising its right arm slowly to wave while both feet remain on the table."
+      },
+      {
+        "round": 2,
+        "requestedTime": 10.0,
+        "image": "media/v3-rollouts/int06-02-image.webp",
+        "label": "Replace the locomotive",
+        "editPrompt": "Image 1 is the current video frame being edited. Image 2 is the reference image. In Image 1, replace only the subject in the left third of the frame that appears as a small blue toy locomotive on the left track with a red toy steam locomotive with a black chimney, black roof and round red front from Image 2. Match the old locomotive scale, track alignment and wheel contact; no extra train cars. Preserve the target's screen position and approximate scale in the current video frame, Image 1. Match its facing direction, orientation, posture, action phase and support contact where they fit the replacement's own anatomy. Use a physically valid pose and support within the same area when the new shape requires it. Use Image 2 only for identity, shape and appearance. Keep the other objects, their poses and positions, the camera, background and lighting from Image 1. Preserve the instant of the edit and leave the next movement to the video prompt.",
+        "videoPrompt": "A model railway table with one short straight track at the left, a building footprint at the right and a broad tabletop lane between them. Use a fixed low three-quarter wide shot that keeps the whole track and lane visible. Keep all subjects at miniature scale. Maintain the composition in one continuous locked-camera shot. Keep each listed subject in frame and clearly visible, with no duplicates.\n\nObject 1: the left third of the frame; a red toy steam locomotive with a black chimney, black roof and round red front; rolling slowly one locomotive length along its track and then stopping.\nObject 2: the right third of the frame; a simple white model station with a flat roof; remaining still.\nObject 3: the central area of the frame; a small silver humanoid toy robot with a black screen face, two arms and two legs; lowering its right arm and raising both arms overhead, then lowering them."
+      },
+      {
+        "round": 3,
+        "requestedTime": 15.0,
+        "image": "media/v3-rollouts/int06-03-image.webp",
+        "label": "Replace the station",
+        "editPrompt": "Image 1 is the current video frame being edited. Image 2 is the reference image. In Image 1, replace only the subject in the right third of the frame that appears as a simple white model station with a flat roof with a small natural-wood model cottage with a shingled pitched roof and an arched front door from Image 2. Preserve the target's screen position and approximate scale in the current video frame, Image 1. Match its facing direction, orientation, posture, action phase and support contact where they fit the replacement's own anatomy. Use a physically valid pose and support within the same area when the new shape requires it. Use Image 2 only for identity, shape and appearance. Keep the other objects, their poses and positions, the camera, background and lighting from Image 1. Preserve the instant of the edit and leave the next movement to the video prompt.",
+        "videoPrompt": "A model railway table with one short straight track at the left, a building footprint at the right and a broad tabletop lane between them. Use a fixed low three-quarter wide shot that keeps the whole track and lane visible. Keep all subjects at miniature scale. Maintain the composition in one continuous locked-camera shot. Keep each listed subject in frame and clearly visible, with no duplicates.\n\nObject 1: the left third of the frame; a red toy steam locomotive with a black chimney, black roof and round red front; remaining stopped on its track.\nObject 2: the right third of the frame; a small natural-wood model cottage with a shingled pitched roof and an arched front door; remaining still.\nObject 3: the central area of the frame; a small silver humanoid toy robot with a black screen face, two arms and two legs; slowly rotating its whole body a quarter turn and taking two small marching steps in the center lane."
+      }
+    ],
+    "methods": {
+      "longlive": {
+        "duration": 20.0625,
+        "width": 832,
+        "height": 480,
+        "fps": 16,
+        "poster": "media/v3-rollouts/int06-longlive-poster.webp",
+        "events": [
+          {
+            "round": 1,
+            "time": 5.0625,
+            "before": "media/v3-rollouts/int06-longlive-01-before.webp",
+            "edited": "media/v3-rollouts/int06-longlive-01-edited.webp"
+          },
+          {
+            "round": 2,
+            "time": 10.3125,
+            "before": "media/v3-rollouts/int06-longlive-02-before.webp",
+            "edited": "media/v3-rollouts/int06-longlive-02-edited.webp"
+          },
+          {
+            "round": 3,
+            "time": 15.5625,
+            "before": "media/v3-rollouts/int06-longlive-03-before.webp",
+            "edited": "media/v3-rollouts/int06-longlive-03-edited.webp"
+          }
+        ],
+        "preview": "media/v3-rollouts/demo_4_longlive.mp4"
+      },
+      "memflow": {
+        "duration": 20.0625,
+        "width": 832,
+        "height": 480,
+        "fps": 16,
+        "poster": "media/v3-rollouts/int06-memflow-poster.webp",
+        "events": [
+          {
+            "round": 1,
+            "time": 5.0625,
+            "before": "media/v3-rollouts/int06-memflow-01-before.webp",
+            "edited": "media/v3-rollouts/int06-memflow-01-edited.webp"
+          },
+          {
+            "round": 2,
+            "time": 10.3125,
+            "before": "media/v3-rollouts/int06-memflow-02-before.webp",
+            "edited": "media/v3-rollouts/int06-memflow-02-edited.webp"
+          },
+          {
+            "round": 3,
+            "time": 15.5625,
+            "before": "media/v3-rollouts/int06-memflow-03-before.webp",
+            "edited": "media/v3-rollouts/int06-memflow-03-edited.webp"
+          }
+        ],
+        "preview": "media/v3-rollouts/demo_4_memflow.mp4"
+      },
+      "iamflow": {
+        "duration": 20.0625,
+        "width": 832,
+        "height": 480,
+        "fps": 16,
+        "poster": "media/v3-rollouts/int06-iamflow-poster.webp",
+        "events": [
+          {
+            "round": 1,
+            "time": 5.0625,
+            "before": "media/v3-rollouts/int06-iamflow-01-before.webp",
+            "edited": "media/v3-rollouts/int06-iamflow-01-edited.webp"
+          },
+          {
+            "round": 2,
+            "time": 10.3125,
+            "before": "media/v3-rollouts/int06-iamflow-02-before.webp",
+            "edited": "media/v3-rollouts/int06-iamflow-02-edited.webp"
+          },
+          {
+            "round": 3,
+            "time": 15.5625,
+            "before": "media/v3-rollouts/int06-iamflow-03-before.webp",
+            "edited": "media/v3-rollouts/int06-iamflow-03-edited.webp"
+          }
+        ],
+        "preview": "media/v3-rollouts/demo_4_iamflow.mp4"
+      },
+      "referenceforcing": {
+        "duration": 20.0625,
+        "width": 832,
+        "height": 480,
+        "fps": 16,
+        "poster": "media/v3-rollouts/int06-poster.webp",
+        "events": [
+          {
+            "round": 1,
+            "time": 5.0625,
+            "before": "media/v3-rollouts/int06-01-before.webp",
+            "edited": "media/v3-rollouts/int06-01-edited.webp"
+          },
+          {
+            "round": 2,
+            "time": 10.3125,
+            "before": "media/v3-rollouts/int06-02-before.webp",
+            "edited": "media/v3-rollouts/int06-02-edited.webp"
+          },
+          {
+            "round": 3,
+            "time": 15.5625,
+            "before": "media/v3-rollouts/int06-03-before.webp",
+            "edited": "media/v3-rollouts/int06-03-edited.webp"
+          }
+        ],
+        "preview": "media/v3-rollouts/demo_4_referenceforcing.mp4"
+      }
+    }
+  },
+  {
+    "id": "demo_5",
+    "initialPrompt": "A clean demonstration platform at a bright robotics exhibition, filmed eye-level and wide. Two small robots occupy separate left and right halves, with a wide gap between them. Give both robots floor space for their motions and keep each full silhouette and support contact visible. Maintain the composition in one continuous locked-camera shot. Keep each listed subject in frame and clearly visible, with no duplicates.\n\nObject 1: in the left half of the platform; a small blue humanoid robot with two arms and two legs; alternately raising its arms while keeping both feet planted.\nObject 2: in the right half of the platform; a small wheeled service robot; rolling slowly forward and then stopping.",
+    "events": [
+      {
+        "round": 1,
+        "requestedTime": 5.0,
+        "image": "media/v3-rollouts/story08-01-image.webp",
+        "label": "Replace the blue humanoid",
+        "editPrompt": "In Image 1, replace only a small blue humanoid robot with two arms and two legs in the left half of the platform with an orange-and-silver humanoid robot with a dark blue visor from the reference image, Image 2. Preserve the target's screen position and approximate scale in the current video frame, Image 1. Match its facing direction, orientation, posture, action phase and support contact where they fit the replacement's own anatomy. Use a physically valid pose and support within the same area when the new shape requires it. Use Image 2 only for identity, shape and appearance. Keep the other objects, their poses and positions, the camera, background and lighting from Image 1. Preserve the instant of the edit and leave the next movement to the video prompt.",
+        "videoPrompt": "A clean demonstration platform at a bright robotics exhibition, filmed eye-level and wide. Two small robots occupy separate left and right halves, with a wide gap between them. Give both robots floor space for their motions and keep each full silhouette and support contact visible. Maintain the composition in one continuous locked-camera shot. Keep each listed subject in frame and clearly visible, with no duplicates.\n\nObject 1: in the left half of the platform; an orange-and-silver humanoid robot with a dark blue visor; bending both knees into a squat and returning upright.\nObject 2: in the right half of the platform; a small wheeled service robot; remaining stationary."
+      },
+      {
+        "round": 2,
+        "requestedTime": 10.0,
+        "image": "media/v3-rollouts/story08-02-image.webp",
+        "label": "Introduce the tracked robot",
+        "editPrompt": "In Image 1, replace only a small wheeled service robot in the right half of the platform with a yellow tracked robot with two large blue binocular eyes from the reference image, Image 2. Use tracks, not human feet or legs; preserve the current ground contact and body heading. Preserve the target's screen position and approximate scale in the current video frame, Image 1. Match its facing direction, orientation, posture, action phase and support contact where they fit the replacement's own anatomy. Use a physically valid pose and support within the same area when the new shape requires it. Use Image 2 only for identity, shape and appearance. Keep the other objects, their poses and positions, the camera, background and lighting from Image 1. Preserve the instant of the edit and leave the next movement to the video prompt.",
+        "videoPrompt": "A clean demonstration platform at a bright robotics exhibition, filmed eye-level and wide. Two small robots occupy separate left and right halves, with a wide gap between them. Give both robots floor space for their motions and keep each full silhouette and support contact visible. Maintain the composition in one continuous locked-camera shot. Keep each listed subject in frame and clearly visible, with no duplicates.\n\nObject 1: in the left half of the platform; an orange-and-silver humanoid robot with a dark blue visor; standing still and waving one arm.\nObject 2: in the right half of the platform; a yellow tracked robot with two large blue binocular eyes; rotating in place on its tracks, then rolling a short distance backward."
+      },
+      {
+        "round": 3,
+        "requestedTime": 15.0,
+        "image": "media/v3-rollouts/story08-03-image.webp",
+        "label": "Switch to the white humanoid",
+        "editPrompt": "In Image 1, replace only an orange-and-silver humanoid robot with a dark blue visor in the left half of the platform with a white humanoid robot with a black face and round eyes from the reference image, Image 2. Preserve the target's screen position and approximate scale in the current video frame, Image 1. Match its facing direction, orientation, posture, action phase and support contact where they fit the replacement's own anatomy. Use a physically valid pose and support within the same area when the new shape requires it. Use Image 2 only for identity, shape and appearance. Keep the other objects, their poses and positions, the camera, background and lighting from Image 1. Preserve the instant of the edit and leave the next movement to the video prompt.",
+        "videoPrompt": "A clean demonstration platform at a bright robotics exhibition, filmed eye-level and wide. Two small robots occupy separate left and right halves, with a wide gap between them. Give both robots floor space for their motions and keep each full silhouette and support contact visible. Maintain the composition in one continuous locked-camera shot. Keep each listed subject in frame and clearly visible, with no duplicates.\n\nObject 1: in the left half of the platform; a white humanoid robot with a black face and round eyes; raising both arms overhead and then lowering them.\nObject 2: in the right half of the platform; a yellow tracked robot with two large blue binocular eyes; remaining still and tilting its binocular head slightly."
+      },
+      {
+        "round": 4,
+        "requestedTime": 20.0,
+        "image": "media/v3-rollouts/story08-04-image.webp",
+        "label": "Replace the tracked robot with a vacuum",
+        "editPrompt": "In Image 1, replace only a yellow tracked robot with two large blue binocular eyes in the right half of the platform with a low silver-gray disk-shaped robot vacuum with a red button from the reference image, Image 2. Remove the old binocular head, tracks and upright torso; the new object is only a low disk with concealed wheels. Preserve the target's screen position and approximate scale in the current video frame, Image 1. Match its facing direction, orientation, posture, action phase and support contact where they fit the replacement's own anatomy. Use a physically valid pose and support within the same area when the new shape requires it. Use Image 2 only for identity, shape and appearance. Keep the other objects, their poses and positions, the camera, background and lighting from Image 1. Preserve the instant of the edit and leave the next movement to the video prompt.",
+        "videoPrompt": "A clean demonstration platform at a bright robotics exhibition, filmed eye-level and wide. Two small robots occupy separate left and right halves, with a wide gap between them. Give both robots floor space for their motions and keep each full silhouette and support contact visible. Maintain the composition in one continuous locked-camera shot. Keep each listed subject in frame and clearly visible, with no duplicates.\n\nObject 1: in the left half of the platform; a white humanoid robot with a black face and round eyes; slowly turning a quarter turn and waving toward the right.\nObject 2: in the right half of the platform; a low silver-gray disk-shaped robot vacuum with a red button; rolling through a small curved path and stopping, its low circular body staying close to the floor."
+      }
+    ],
+    "methods": {
+      "longlive": {
+        "duration": 29.8125,
+        "width": 832,
+        "height": 480,
+        "fps": 16,
+        "poster": "media/v3-rollouts/story08-longlive-poster.webp",
+        "events": [
+          {
+            "round": 1,
+            "time": 5.0625,
+            "before": "media/v3-rollouts/story08-longlive-01-before.webp",
+            "edited": "media/v3-rollouts/story08-longlive-01-edited.webp"
+          },
+          {
+            "round": 2,
+            "time": 10.3125,
+            "before": "media/v3-rollouts/story08-longlive-02-before.webp",
+            "edited": "media/v3-rollouts/story08-longlive-02-edited.webp"
+          },
+          {
+            "round": 3,
+            "time": 15.5625,
+            "before": "media/v3-rollouts/story08-longlive-03-before.webp",
+            "edited": "media/v3-rollouts/story08-longlive-03-edited.webp"
+          },
+          {
+            "round": 4,
+            "time": 20.0625,
+            "before": "media/v3-rollouts/story08-longlive-04-before.webp",
+            "edited": "media/v3-rollouts/story08-longlive-04-edited.webp"
+          }
+        ],
+        "preview": "media/v3-rollouts/demo_5_longlive.mp4"
+      },
+      "memflow": {
+        "duration": 29.8125,
+        "width": 832,
+        "height": 480,
+        "fps": 16,
+        "poster": "media/v3-rollouts/story08-memflow-poster.webp",
+        "events": [
+          {
+            "round": 1,
+            "time": 5.0625,
+            "before": "media/v3-rollouts/story08-memflow-01-before.webp",
+            "edited": "media/v3-rollouts/story08-memflow-01-edited.webp"
+          },
+          {
+            "round": 2,
+            "time": 10.3125,
+            "before": "media/v3-rollouts/story08-memflow-02-before.webp",
+            "edited": "media/v3-rollouts/story08-memflow-02-edited.webp"
+          },
+          {
+            "round": 3,
+            "time": 15.5625,
+            "before": "media/v3-rollouts/story08-memflow-03-before.webp",
+            "edited": "media/v3-rollouts/story08-memflow-03-edited.webp"
+          },
+          {
+            "round": 4,
+            "time": 20.0625,
+            "before": "media/v3-rollouts/story08-memflow-04-before.webp",
+            "edited": "media/v3-rollouts/story08-memflow-04-edited.webp"
+          }
+        ],
+        "preview": "media/v3-rollouts/demo_5_memflow.mp4"
+      },
+      "iamflow": {
+        "duration": 29.8125,
+        "width": 832,
+        "height": 480,
+        "fps": 16,
+        "poster": "media/v3-rollouts/story08-iamflow-poster.webp",
+        "events": [
+          {
+            "round": 1,
+            "time": 5.0625,
+            "before": "media/v3-rollouts/story08-iamflow-01-before.webp",
+            "edited": "media/v3-rollouts/story08-iamflow-01-edited.webp"
+          },
+          {
+            "round": 2,
+            "time": 10.3125,
+            "before": "media/v3-rollouts/story08-iamflow-02-before.webp",
+            "edited": "media/v3-rollouts/story08-iamflow-02-edited.webp"
+          },
+          {
+            "round": 3,
+            "time": 15.5625,
+            "before": "media/v3-rollouts/story08-iamflow-03-before.webp",
+            "edited": "media/v3-rollouts/story08-iamflow-03-edited.webp"
+          },
+          {
+            "round": 4,
+            "time": 20.0625,
+            "before": "media/v3-rollouts/story08-iamflow-04-before.webp",
+            "edited": "media/v3-rollouts/story08-iamflow-04-edited.webp"
+          }
+        ],
+        "preview": "media/v3-rollouts/demo_5_iamflow.mp4"
+      },
+      "referenceforcing": {
+        "duration": 29.8125,
+        "width": 832,
+        "height": 480,
+        "fps": 16,
+        "poster": "media/v3-rollouts/story08-poster.webp",
+        "events": [
+          {
+            "round": 1,
+            "time": 5.0625,
+            "before": "media/v3-rollouts/story08-01-before.webp",
+            "edited": "media/v3-rollouts/story08-01-edited.webp"
+          },
+          {
+            "round": 2,
+            "time": 10.3125,
+            "before": "media/v3-rollouts/story08-02-before.webp",
+            "edited": "media/v3-rollouts/story08-02-edited.webp"
+          },
+          {
+            "round": 3,
+            "time": 15.5625,
+            "before": "media/v3-rollouts/story08-03-before.webp",
+            "edited": "media/v3-rollouts/story08-03-edited.webp"
+          },
+          {
+            "round": 4,
+            "time": 20.0625,
+            "before": "media/v3-rollouts/story08-04-before.webp",
+            "edited": "media/v3-rollouts/story08-04-edited.webp"
+          }
+        ],
+        "preview": "media/v3-rollouts/demo_5_referenceforcing.mp4"
+      }
+    }
+  }
+]

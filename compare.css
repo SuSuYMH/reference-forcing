@@ -1,0 +1,45 @@
+.compare-section .stage-nav { display: flex; }
+.compare-section .stage-nav button { flex: 1; min-width: 0; }
+.compare-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 22px; margin-bottom: 15px; }
+.compare-heading p { margin-bottom: 3px; color: var(--muted); font-size: 12px; }
+.compare-heading h3 { font-size: 23px; font-weight: 600; letter-spacing: -.027em; line-height: 1.2; }
+.compare-methods { flex-wrap: wrap; max-width: 100%; }
+.compare-condition { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 13px; align-items: center; padding: 9px 11px; margin-bottom: 15px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.compare-reference { margin: 0; align-self: start; }
+.compare-reference img { width: 80px; height: 60px; object-fit: contain; background: var(--panel); border-radius: 4px; }
+.compare-reference a { display: block; line-height: 0; }
+.compare-reference figcaption { padding-top: 3px; color: var(--muted); font-size: 11px; }
+.compare-prompts[open] { align-self: start; }
+.compare-prompts summary { font-size: 13px; font-weight: 600; cursor: pointer; }
+.compare-prompts summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.compare-prompts dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 22px; margin: 7px 0 0; }
+.compare-prompts dt { color: var(--accent); font-size: 11px; font-weight: 700; }
+.compare-prompts dd { margin: 2px 0 0; color: var(--text); font-size: 13px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.comparison-players { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.comparison-players figure { min-width: 0; margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.comparison-players .ours { border-color: var(--accent-line); }
+.comparison-players figcaption { display: flex; align-items: center; padding: 7px 11px; color: var(--text); font-size: 13px; font-weight: 600; }
+.comparison-players .ours figcaption { color: var(--accent); }
+.comparison-players video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: var(--media-bg); cursor: pointer; }
+.comparison-controls { display: flex; align-items: flex-start; gap: 13px; padding-block: 13px 7px; }
+.compare-play { min-width: 105px; text-align: center; }
+.compare-scrub { flex: 1; min-width: 34px; padding-top: 6px; }
+.comparison-controls input { display: block; width: 100%; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.comparison-controls input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.comparison-controls output { flex-shrink: 0; color: var(--muted); min-width: 6.6em; padding-top: 6px; text-align: right; font-size: 12px; font-variant-numeric: tabular-nums; }
+.compare-edit-markers { position: relative; margin-inline: 7px; height: 22px; }
+.compare-edit-markers button { position: absolute; top: 0; transform: translateX(-50%); color: #fff; font-size: 10px; font-weight: 600; padding: 0 5px; border: 0; border-radius: 4px; background: var(--accent); }
+.compare-edit-markers button:hover { color: var(--accent); background: var(--accent-soft); }
+.compare-notes { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 5px 12px; }
+.compare-phase { color: var(--muted); font-size: 12px; }
+.compare-focus { margin-top: 1px; color: var(--muted); font-size: 13px; }
+.compare-focus strong { color: var(--text); }
+.compare-status { margin-top: 6px; color: var(--danger); font-size: 13px; }
+
+@media (max-width: 760px) {
+  .compare-heading { align-items: flex-start; flex-direction: column; }
+  .compare-prompts dl { grid-template-columns: minmax(0, 1fr); }
+  .comparison-players { gap: 7px; }
+  .comparison-players figcaption { padding: 6px; font-size: 11px; }
+  .comparison-controls { gap: 6px; }
+}

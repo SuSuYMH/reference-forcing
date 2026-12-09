@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Reference Forcing video examples with timed visual references.">
+  <meta name="theme-color" content="#f5f7fa">
+  <title>Reference Forcing · Video Examples</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="explore.css">
+  <link rel="stylesheet" href="compare.css">
+  <link rel="stylesheet" href="hero-motion.css">
+  <script src="app.js" defer></script>
+  <script src="hero-motion.js" defer></script>
+  <script type="module" src="explore.js"></script>
+  <script type="module" src="compare.js"></script>
+</head>
+<body>
+  <a class="skip" href="#motivation">Skip to motivation</a>
+  <header class="site-header">
+    <div class="shell nav-row">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Reference Forcing</a>
+      <nav aria-label="Primary">
+        <a href="#motivation">Motivation</a>
+        <a href="#method">Method</a>
+        <a href="#rollouts">Visualizations</a>
+        <a href="#benchmark">Benchmark</a>
+        <a href="#results">Results</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="shell">
+    <section class="intro project-hero" aria-labelledby="title">
+      <div class="hero-filmwall" aria-hidden="true">
+        <div class="hero-film-row"><div class="hero-film-track"><div class="hero-film-group">
+          <img src="media/v3-rollouts/int05-03-edited.webp" alt="" decoding="async" fetchpriority="low">
+          <img src="media/v3-rollouts/int03-02-edited.webp" alt="" decoding="async" fetchpriority="low">
+          <img src="media/v3-rollouts/int06-03-edited.webp" alt="" decoding="async" fetchpriority="low">
+          <img src="media/v3-rollouts/story02-03-edited.webp" alt="" decoding="async" fetchpriority="low">
+        </div></div></div>
+        <div class="hero-film-row"><div class="hero-film-track"><div class="hero-film-group">
+          <img src="media/v3-rollouts/story08-poster.webp" alt="" decoding="async" fetchpriority="low">
+          <img src="media/v3-rollouts/story02-03-before.webp" alt="" decoding="async" fetchpriority="low">
+          <img src="media/v3-rollouts/int05-poster.webp" alt="" decoding="async" fetchpriority="low">
+          <img src="media/v3-rollouts/int06-poster.webp" alt="" decoding="async" fetchpriority="low">
+        </div></div></div>
+      </div>
+      <div class="project-hero-copy">
+        <h1 id="title">
+          <span class="project-wordmark">Reference <span>Forcing</span></span>
+          <span class="project-title">Multi-Round Interactive Streaming Video Generation with Visual References</span>
+        </h1>
+        <div class="project-authors" aria-label="Authors">
+          <div>
+            <span>Minghao Yang<sup>1,2,‡</sup></span><span>Zechen Bai<sup>3</sup></span>
+            <span>Hao Jiang<sup>2</sup></span><span>Guorui Song<sup>1</sup></span>
+            <span>Kangjie Chen<sup>1</sup></span><span>Dake Zhong<sup>1</sup></span>
+          </div>
+          <div>
+            <span>Luyuan Zhang<sup>1</sup></span><span>Feice Huang<sup>1</sup></span>
+            <span>Zihan Gao<sup>1</sup></span><span>Guoxin Zhang<sup>2</sup></span>
+            <span>Alex Jinpeng Wang<sup>4,†</sup></span><span>Haoqian Wang<sup>1,†</sup></span>
+          </div>
+        </div>
+        <div class="project-affiliations" aria-label="Affiliations">
+          <span><sup>1</sup>Tsinghua University</span><span><sup>2</sup>KlingAI Research</span>
+          <span><sup>3</sup>National University of Singapore</span><span><sup>4</sup>Central South University</span>
+        </div>
+        <p class="project-author-notes">
+          <span><sup>‡</sup>This work was conducted during the author's internship at KlingAI.</span>
+          <span><sup>†</sup>Corresponding authors.</span>
+        </p>
+        <div class="project-actions" aria-label="Project resources">
+          <a class="project-action project-action-primary" href="#top">Paper</a>
+          <a class="project-action" href="#top">Code</a>
+          <button class="project-action" type="button" disabled>BibTeX</button>
+        </div>
+      </div>
+      <button type="button" class="hero-motion-toggle" id="hero-motion-toggle" data-motion-toggle hidden>Pause motion</button>
+    </section>
+
+    <section id="motivation" class="showcase-section motivation" aria-labelledby="motivation-title">
+      <div class="section-title"><h2 id="motivation-title">Motivation</h2></div>
+      <div class="motivation-grid">
+        <article>
+          <h3>References as an interface</h3>
+          <p>Text prompts can steer motion during streaming generation. How can a reference image let users specify an object’s new appearance during the same interaction?</p>
+          <a class="motivation-solution" href="#method" data-method-stage="recache">Reference recache <span aria-hidden="true">↘</span></a>
+        </article>
+        <article>
+          <h3>Interaction conflicts</h3>
+          <p>The new reference and motion prompt can conflict with the appearance and motion in recent frames. How can the generator resolve both conflicts while continuing the scene?</p>
+          <a class="motivation-solution" href="#method" data-method-stage="refine">Local refine <span aria-hidden="true">↘</span></a>
+        </article>
+        <article>
+          <h3>Interaction memory</h3>
+          <p>Each interaction adds new visual information. How should the generator turn that information into memory, update it as objects change, and read it during later generation?</p>
+          <a class="motivation-solution" href="#method" data-method-stage="memory">State-aware memory <span aria-hidden="true">↘</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section id="method" class="showcase-section method-section" aria-labelledby="method-title">
+      <div class="section-title">
+        <div>
+          <h2 id="method-title">Method</h2>
+          <p class="section-deck">Follow the figure from streaming inputs to memory reads, then inspect a recorded station replacement.</p>
+        </div>
+      </div>
+      <div class="research-card">
+        <figure class="paper-overview">
+          <figcaption>
+            <div><strong>Figure 3 · Reference Forcing</strong><p>Select a region to explore a step.</p></div>
+            <div class="paper-controls">
+              <a href="media/method/paper-overview.webp" target="_blank" rel="noopener">Full size ↗</a>
+              <button class="quiet-button" type="button" id="method-play" aria-controls="paper-canvas method-view" aria-pressed="false" disabled>▶ <span>Play figure</span></button>
+            </div>
+          </figcaption>
+          <progress class="paper-progress" id="paper-progress" max="1" value="0" aria-label="Figure animation progress"></progress>
+          <div class="paper-canvas" id="paper-canvas" data-active="stream">
+            <img class="paper-raster" src="media/method/paper-overview.webp" width="2400" height="1600" loading="lazy" alt="The paper's method diagram shows streaming generation, reference recache with local refine, and state-aware reference memory.">
+            <div id="paper-vector" class="paper-vector" role="img" aria-label="Animated method diagram for streaming generation, reference recache, local refine, and state-aware reference memory"></div>
+            <button class="paper-spot" type="button" data-step="stream" aria-controls="method-view" aria-label="Figure 3a · Streaming inputs" aria-pressed="true"></button>
+            <button class="paper-spot" type="button" data-step="recache" aria-controls="method-view" aria-label="Figure 3b · Reference recache" aria-pressed="false"></button>
+            <button class="paper-spot" type="button" data-step="refine" aria-controls="method-view" aria-label="Figure 3b · Local refine" aria-pressed="false"></button>
+            <button class="paper-spot" type="button" data-step="memory" aria-controls="method-view" aria-label="Figure 3c · State-aware memory" aria-pressed="false"></button>
+          </div>
+        </figure>
+        <div class="stage-nav method-stages" id="method-steps" role="group" aria-label="Method steps">
+          <button type="button" data-step="stream" aria-controls="method-view" aria-pressed="true"><span>(a)</span> Streaming inputs</button>
+          <button type="button" data-step="recache" aria-controls="method-view" aria-pressed="false"><span>(b)</span> Reference recache</button>
+          <button type="button" data-step="refine" aria-controls="method-view" aria-pressed="false"><span>(b)</span> Local refine</button>
+          <button type="button" data-step="memory" aria-controls="method-view" aria-pressed="false"><span>(c)</span> State-aware memory</button>
+        </div>
+        <div class="research-body" id="method-view">Loading the method walkthrough…</div>
+      </div>
+    </section>
+
+    <section id="rollouts" class="showcase-section rollout-section" aria-labelledby="rollouts-title">
+      <div class="section-title">
+        <div>
+          <h2 id="rollouts-title">Multi-round interactions</h2>
+          <p class="section-deck">Play the sequences and inspect the inputs at each interaction.</p>
+        </div>
+        <a class="start-link" href="#comparisons">Interaction comparisons <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="scenes">
+        <div class="scene-options" id="examples" role="group" aria-label="Choose a rollout"></div>
+      </div>
+      <div id="demos" class="demo">
+        <div class="scene-top">
+          <div class="scene-heading">
+            <h3 id="scene-title">Loading examples…</h3>
+            <p id="scene-description"></p>
+          </div>
+        </div>
+
+        <div class="rollout-transport">
+          <div class="rollout-controls" role="group" aria-label="Playback">
+            <button type="button" id="play" disabled>Play all</button>
+            <button type="button" id="reset" disabled>Restart</button>
+          </div>
+          <div class="segmented small" role="group" aria-label="Playback quality" id="quality" hidden>
+            <button type="button" data-quality="preview" aria-pressed="true" disabled>Preview</button>
+            <button type="button" data-quality="original" aria-pressed="false" disabled>Full quality</button>
+          </div>
+        </div>
+        <div class="rollout-references" aria-labelledby="references-title">
+          <h3 id="references-title">Reference inputs</h3>
+          <ol id="events" class="event-list"></ol>
+        </div>
+        <p id="status" class="status" role="status" hidden></p>
+        <div class="rollout-videos" id="rollout-videos"></div>
+        <section class="rollout-edit" id="rollout-edit" aria-labelledby="rollout-edit-title" hidden>
+          <div class="rollout-edit-heading">
+            <h3 id="rollout-edit-title"></h3>
+            <p id="rollout-edit-time"></p>
+          </div>
+          <div class="rollout-edit-images" id="rollout-edit-images" hidden></div>
+          <details id="rollout-edit-details" hidden>
+            <summary>Edit prompt</summary>
+            <pre id="rollout-edit-prompt"></pre>
+          </details>
+          <details>
+            <summary>Video prompt</summary>
+            <pre id="rollout-video-prompt"></pre>
+          </details>
+        </section>
+        <noscript><p class="status">Enable JavaScript to switch examples and jump to reference events.</p></noscript>
+      </div>
+
+    </section>
+
+    <section id="comparisons" class="showcase-section compare-section" aria-labelledby="compare-title">
+      <div class="section-title">
+        <div>
+          <h2 id="compare-title">Interaction comparisons</h2>
+          <p class="section-deck">Compare synchronized clips around a reference interaction.</p>
+        </div>
+      </div>
+      <div class="research-card">
+        <div id="compare-cases" class="stage-nav" role="group" aria-label="Comparison cases"></div>
+        <div id="compare-view" class="research-body"><p>Loading comparisons…</p></div>
+      </div>
+    </section>
+
+    <section id="benchmark" class="showcase-section benchmark" aria-labelledby="benchmark-title">
+      <div class="section-title">
+        <div>
+          <h2 id="benchmark-title">ReferenceStreaming320 Benchmark</h2>
+          <p class="section-deck">Explore when references arrive, which objects they target, and how long each appearance stays valid.</p>
+        </div>
+      </div>
+      <div class="research-card">
+        <figure class="paper-overview benchmark-paper">
+          <figcaption>
+            <div><strong>Benchmark overview</strong><p>Explore the four task structures or select a sector to see its share of the benchmark.</p></div>
+            <div class="paper-controls">
+              <a id="benchmark-full-size" href="media/benchmark/paper-protocols.webp" target="_blank" rel="noopener">Full size ↗</a>
+              <button class="quiet-button" type="button" id="benchmark-play" aria-controls="benchmark-canvas" aria-pressed="false" disabled>▶ <span>Play figure</span></button>
+            </div>
+          </figcaption>
+          <progress class="paper-progress" id="benchmark-progress" max="1" value="0" aria-label="Benchmark figure animation progress"></progress>
+          <div class="benchmark-figure-tabs segmented small" id="benchmark-figure-steps" role="group" aria-label="Benchmark figure panels">
+            <button type="button" data-step="protocols" aria-pressed="true">Four tasks</button>
+            <button type="button" data-step="composition" aria-pressed="false">Composition</button>
+          </div>
+          <div class="paper-canvas" id="benchmark-canvas" data-active="protocols">
+            <img class="paper-raster" src="media/benchmark/paper-benchmark.svg" width="1000" height="565" loading="lazy" alt="Benchmark composition by motion, object category and task, with edit sequences for the four tasks.">
+            <div id="benchmark-vector" class="paper-vector" role="img" aria-label="Animated benchmark composition and edit sequences"></div>
+            <div class="benchmark-protocols">
+              <img src="media/benchmark/paper-protocols.webp" width="2550" height="1568" loading="lazy" alt="Schematic timelines for single replacement, repeated replacement, progressive introduction, and alternating replacement.">
+              <div class="benchmark-protocol-vector" role="img" aria-label="Four task timelines. References arrive at scheduled edits and remain valid until their own object is replaced."></div>
+            </div>
+            <div id="benchmark-ring-tooltip" class="ring-tooltip" aria-hidden="true" hidden></div>
+          </div>
+          <div id="benchmark-ring-detail" class="ring-detail" hidden>
+            <p id="benchmark-ring-selection" aria-live="polite"></p>
+            <button class="quiet-button" type="button" id="benchmark-ring-open" hidden>View task example ↓</button>
+          </div>
+        </figure>
+        <div class="benchmark-summary">
+          <dl id="bench-stats" class="bench-stats"></dl>
+        </div>
+        <div class="stage-nav benchmark-tasks" id="bench-tasks" role="group" aria-label="Benchmark tasks"></div>
+        <div class="research-body" id="benchmark-view">Loading the benchmark explorer…</div>
+      </div>
+      <p class="protocol-note">Each reference applies from its scheduled interaction until the same object is updated again.</p>
+    </section>
+
+    <section id="results" class="showcase-section results-section" aria-labelledby="results-title">
+      <div class="section-title">
+        <div>
+          <h2 id="results-title">Quantitative results</h2>
+          <p class="section-deck">Comparison on ReferenceStreaming320 reported in the paper.</p>
+        </div>
+      </div>
+      <div class="research-card">
+        <div class="result-table-wrap" role="region" aria-label="Benchmark comparison table" tabindex="0">
+          <table class="result-table">
+            <caption>Results on 320 scripts with seed 1. Steps count video denoising iterations. Phantom and VACE are adapted for sequential clip continuation. LongLive is the reference recache baseline.</caption>
+            <colgroup span="2"></colgroup>
+            <colgroup span="3"></colgroup>
+            <colgroup span="5"></colgroup>
+            <colgroup span="4"></colgroup>
+            <thead>
+              <tr>
+                <th scope="col" rowspan="2">Method</th>
+                <th scope="col" rowspan="2">Steps</th>
+                <th scope="colgroup" colspan="3">Similarity ↑</th>
+                <th scope="colgroup" colspan="5">Judge score (%) ↑</th>
+                <th scope="colgroup" colspan="4">Quality / alignment ↑</th>
+              </tr>
+              <tr>
+                <th scope="col">DINO</th>
+                <th scope="col">Ref. GME</th>
+                <th scope="col">Text GME</th>
+                <th scope="col">Identity</th>
+                <th scope="col">Intro.</th>
+                <th scope="col">Hold</th>
+                <th scope="col">Motion</th>
+                <th scope="col">Count</th>
+                <th scope="col">Quality</th>
+                <th scope="col">Consistency</th>
+                <th scope="col">CLIPScore</th>
+                <th scope="col">Aesthetic</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="result-group"><th scope="rowgroup" colspan="14">Bidirectional reference models</th></tr>
+              <tr>
+                <th scope="row">Phantom</th><td>50</td>
+                <td>0.395</td><td>0.594</td><td>0.575</td>
+                <td>14.4</td><td>25.0</td><td>15.1</td><td>41.5</td><td>41.5</td>
+                <td>0.778</td><td>0.913</td><td>26.6</td><td>0.512</td>
+              </tr>
+              <tr>
+                <th scope="row">VACE</th><td>50</td>
+                <td>0.496</td><td>0.699</td><td><strong>0.629</strong></td>
+                <td>43.5</td><td>54.8</td><td>42.0</td><td>85.6</td><td>85.7</td>
+                <td>0.812</td><td><strong>0.950</strong></td><td>28.2</td><td>0.538</td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr class="result-group"><th scope="rowgroup" colspan="14">Autoregressive streaming models</th></tr>
+              <tr>
+                <th scope="row">MemFlow</th><td>4</td>
+                <td>0.381</td><td>0.629</td><td>0.598</td>
+                <td>25.1</td><td>55.5</td><td>23.8</td><td>74.2</td><td>74.5</td>
+                <td>0.812</td><td>0.927</td><td>28.1</td><td>0.546</td>
+              </tr>
+              <tr>
+                <th scope="row">IAMFlow</th><td>4</td>
+                <td>0.339</td><td>0.607</td><td>0.588</td>
+                <td>19.9</td><td>37.6</td><td>20.7</td><td>69.0</td><td>69.5</td>
+                <td>0.813</td><td>0.928</td><td>28.0</td><td>0.544</td>
+              </tr>
+              <tr>
+                <th scope="row">LongLive</th><td>4</td>
+                <td>0.387</td><td>0.636</td><td>0.601</td>
+                <td>26.1</td><td>57.9</td><td>25.0</td><td>74.6</td><td>75.4</td>
+                <td>0.814</td><td>0.928</td><td>28.1</td><td><strong>0.555</strong></td>
+              </tr>
+              <tr class="result-ours">
+                <th scope="row">Reference Forcing (Ours)</th><td>4</td>
+                <td><strong>0.542</strong></td><td><strong>0.730</strong></td><td>0.607</td>
+                <td><strong>44.3</strong></td><td><strong>66.0</strong></td><td><strong>42.2</strong></td><td><strong>87.3</strong></td><td><strong>87.9</strong></td>
+                <td><strong>0.822</strong></td><td>0.942</td><td><strong>28.3</strong></td><td>0.551</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="result-findings">
+          <p>Reference Forcing achieves the highest mean on <strong>9 of 12 metrics</strong>, including DINO (0.542), Ref. GME (0.730), new reference adoption (66.0%), motion adherence (87.3%), and Quality (0.822). VACE leads on Text GME and Consistency. LongLive leads on Aesthetic.</p>
+        </div>
+      </div>
+
+      <section class="ablation-results" aria-labelledby="ablation-title">
+        <h3 id="ablation-title">Ablation studies</h3>
+        <article id="ablation-components" class="research-card ablation-card ablation-wide" aria-labelledby="ablation-components-title">
+          <h4 id="ablation-components-title">Component ablation</h4>
+          <div class="result-table-wrap" role="region" aria-label="Component ablation table" tabindex="0">
+            <table class="result-table">
+              <caption>All four variants share reference writing and clean recache across 320 cases. The last two changes use the same memory capacity and eviction policy.</caption>
+              <colgroup span="4"></colgroup>
+              <colgroup span="3"></colgroup>
+              <colgroup span="5"></colgroup>
+              <thead>
+                <tr>
+                  <th scope="colgroup" colspan="4">Reference Forcing variants</th>
+                  <th scope="colgroup" colspan="3">Similarity ↑</th>
+                  <th scope="colgroup" colspan="5">Judge score (%) ↑</th>
+                </tr>
+                <tr>
+                  <th scope="col">Variant</th>
+                  <th scope="col">with Local<br>Refine</th>
+                  <th scope="col">with Standard<br>Memory</th>
+                  <th scope="col">with State-aware<br>Memory</th>
+                  <th scope="col">DINO</th>
+                  <th scope="col">Ref. GME</th>
+                  <th scope="col">Text GME</th>
+                  <th scope="col">Identity</th>
+                  <th scope="col">Intro.</th>
+                  <th scope="col">Hold</th>
+                  <th scope="col">Motion</th>
+                  <th scope="col">Count</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Recache only</th>
+                  <td aria-label="Disabled">×</td><td aria-label="Disabled">×</td><td aria-label="Disabled">×</td>
+                  <td>0.387</td><td>0.636</td><td>0.601</td>
+                  <td>26.1</td><td>57.9</td><td>25.0</td><td>74.6</td><td>75.4</td>
+                </tr>
+                <tr>
+                  <th scope="row">+ standard memory</th>
+                  <td aria-label="Disabled">×</td><td aria-label="Enabled">✓</td><td aria-label="Disabled">×</td>
+                  <td>0.488</td><td>0.698</td><td>0.603</td>
+                  <td>36.8</td><td>59.7</td><td>35.6</td><td>82.9</td><td>83.7</td>
+                </tr>
+                <tr>
+                  <th scope="row">+ local refine</th>
+                  <td aria-label="Enabled">✓</td><td aria-label="Enabled">✓</td><td aria-label="Disabled">×</td>
+                  <td>0.527</td><td>0.719</td><td>0.604</td>
+                  <td>41.2</td><td>64.7</td><td>39.4</td><td>86.2</td><td>86.8</td>
+                </tr>
+                <tr class="result-ours">
+                  <th scope="row"><strong>Full model</strong></th>
+                  <td aria-label="Enabled">✓</td><td aria-label="Disabled">×</td><td aria-label="Enabled">✓</td>
+                  <td><strong>0.542</strong></td><td><strong>0.730</strong></td><td><strong>0.607</strong></td>
+                  <td><strong>44.3</strong></td><td><strong>66.0</strong></td><td><strong>42.2</strong></td><td><strong>87.3</strong></td><td><strong>87.9</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="result-findings">
+            <p>At matched memory capacity, both local refine and state-aware memory improve all eight reported means.</p>
+          </div>
+        </article>
+
+        <div class="segmented ablation-tabs" id="ablation-tabs" role="tablist" aria-label="Detailed ablations">
+          <button type="button" id="ablation-local-tab" role="tab" aria-controls="ablation-local" aria-selected="true">Local refine</button>
+          <button type="button" id="ablation-memory-tab" role="tab" aria-controls="ablation-memory" aria-selected="false" tabindex="-1">State-aware memory</button>
+          <button type="button" id="ablation-policies-tab" role="tab" aria-controls="ablation-policies" aria-selected="false" tabindex="-1">Memory read policies</button>
+        </div>
+        <div class="ablation-detail">
+          <article id="ablation-local" class="research-card ablation-card" role="tabpanel" aria-labelledby="ablation-local-tab">
+            <div class="result-table-wrap" role="region" aria-label="Local refine ablation table" tabindex="0">
+              <table class="result-table">
+                <caption>With standard memory fixed, Ref. DINO and Ref. GME use the first two seconds of each reference lifetime across 320 cases. Motion uses the full post-interaction segments for 160 high-motion cases, including 60 motion-switch cases. Motion gains are in percentage points.</caption>
+                <colgroup span="1"></colgroup>
+                <colgroup span="2"></colgroup>
+                <colgroup span="2"></colgroup>
+                <thead>
+                  <tr>
+                    <th scope="col" rowspan="2">Local refine</th>
+                    <th scope="colgroup" colspan="2">Reference retention</th>
+                    <th scope="colgroup" colspan="2">Motion adherence (%)</th>
+                  </tr>
+                  <tr>
+                    <th scope="col">Ref. DINO ↑</th>
+                    <th scope="col">Ref. GME ↑</th>
+                    <th scope="col">High motion ↑</th>
+                    <th scope="col">Motion switch ↑</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Off</th>
+                    <td>0.620</td><td>0.773</td><td>80.0</td><td>83.8</td>
+                  </tr>
+                  <tr class="result-ours">
+                    <th scope="row">On</th>
+                    <td>0.648<sub class="result-gain">+0.028</sub></td>
+                    <td>0.782<sub class="result-gain">+0.009</sub></td>
+                    <td>83.9<sub class="result-gain">+3.89</sub></td>
+                    <td>89.1<sub class="result-gain">+5.35</sub></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="result-findings">
+              <p>Local refine improves early reference retention and raises motion-switch adherence by 5.35 percentage points.</p>
+            </div>
+          </article>
+
+          <article id="ablation-memory" class="research-card ablation-card" role="tabpanel" aria-labelledby="ablation-memory-tab" hidden>
+            <div class="result-table-wrap" role="region" aria-label="Object retention ablation table" tabindex="0">
+              <table class="result-table">
+                <caption>Scores use interactions 3–4 of 80 alternating-replacement cases with local refine and memory capacity fixed. Ref. DINO and Identity Match score unchanged objects. Hold covers all valid objects. Judge-score gains are in percentage points.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Memory</th>
+                    <th scope="col">Ref. DINO ↑</th>
+                    <th scope="col">Identity Match (%) ↑</th>
+                    <th scope="col">All-object Hold (%) ↑</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Standard</th>
+                    <td>0.415</td><td>21.4</td><td>15.7</td>
+                  </tr>
+                  <tr class="result-ours">
+                    <th scope="row">State-aware</th>
+                    <td>0.516<sub class="result-gain">+0.101</sub></td>
+                    <td>37.0<sub class="result-gain">+15.6</sub></td>
+                    <td>33.2<sub class="result-gain">+17.5</sub></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="result-findings">
+              <p>State-aware memory improves both unchanged-object scores and raises all-object Hold by 17.5 percentage points.</p>
+            </div>
+          </article>
+
+          <article id="ablation-policies" class="research-card ablation-card" role="tabpanel" aria-labelledby="ablation-policies-tab" hidden>
+            <div class="result-table-wrap" role="region" aria-label="Memory read policy comparison table" tabindex="0">
+              <table class="result-table">
+                <caption>This 40-script diagnostic holds capacity, local refine, and reference recache fixed. All-object DINO scores current references on 40 scripts. Unchanged DINO scores objects unaffected by the interaction on 30 eligible scripts. New–old DINO subtracts superseded-reference similarity from current-reference similarity on 37 eligible scripts.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Read policy</th>
+                    <th scope="col">All-object DINO ↑</th>
+                    <th scope="col">Unchanged DINO ↑</th>
+                    <th scope="col">New–old DINO ↑</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Uniform</th><td>0.531</td><td>0.516</td><td>0.318</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Temporal decay</th><td>0.603</td><td>0.597</td><td>0.475</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Whole-chunk suppression</th><td>0.587</td><td>0.566</td><td>0.493</td>
+                  </tr>
+                  <tr class="result-ours">
+                    <th scope="row">Object-version suppression</th>
+                    <td><strong>0.646</strong></td><td><strong>0.651</strong></td><td><strong>0.532</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="result-findings">
+              <p>Object-version suppression has the highest mean on all three metrics in this diagnostic subset.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="shell"><span>Reference Forcing</span></footer>
+</body>
+</html>

@@ -1,0 +1,72 @@
+{
+  "example": "INT06",
+  "model": "LongLive2",
+  "event": 3,
+  "editTime": 15.875,
+  "continuationTime": 16.833333333333332,
+  "editPrompt": "Replace the white station with the wooden cottage, keeping its position and perspective.",
+  "videoPrompt": "The robot turns a quarter turn and takes two small steps. The train and cottage stay still.",
+  "images": {
+    "reference": "media/method/reference.webp",
+    "before": "media/method/before.webp",
+    "edited": "media/method/edited.webp",
+    "recached": "media/method/recached.webp",
+    "continued": "media/method/continued.webp",
+    "history": "media/method/history.webp",
+    "prior": "media/method/prior.png",
+    "olderSink": "media/method/older_sink_tail.webp"
+  },
+  "memory": [
+    {
+      "object": "Locomotive",
+      "stored": 1,
+      "before": 1,
+      "after": 1
+    },
+    {
+      "object": "Station",
+      "stored": 0,
+      "before": 0,
+      "after": 1
+    },
+    {
+      "object": "Robot",
+      "stored": 1,
+      "before": 1,
+      "after": 1
+    }
+  ],
+  "prior": {
+    "width": 40,
+    "height": 22,
+    "latentIndex": 94,
+    "minimumWeight": 0.05,
+    "anchorIndex": 95,
+    "anchorWeight": 1.0
+  },
+  "source": {
+    "directory": "exp/exp22_interaction8/runs/interaction8_seed1_v1/ll2/referenceforcing/cases/INT06/seed_1/R_RGB/edits/003_after_000096",
+    "frames": {
+      "reference": {
+        "file": "reference_input.png",
+        "sha256": "b16d96ffa76572feb3a1656036a3e2dfdf07dc64dd4774bdbd0cc86dcb38586a"
+      },
+      "before": {
+        "file": "source_frame.png",
+        "sha256": "0c1b6151216de0e92231d93c2f766cd5808e64710feb2908f882dce8f0a281e3"
+      },
+      "edited": {
+        "file": "edited_frame.png",
+        "sha256": "c71ef0aa02d3d8c879aa9c1c5086a3fc23c12056ec3e562ecc594cd0372cc21b"
+      },
+      "recached": {
+        "file": "reconstructed_frame.png",
+        "sha256": "dd4296e993c0b162eb9f2b37fcbe5de470b012a62a5f1228afa82a258ad77823"
+      },
+      "continued": {
+        "file": "after_024.png",
+        "sha256": "6a25dc925cdfcdb39dd27fad482b04017e2ea27554ad935c8cfa18ac3bad2624"
+      }
+    }
+  }
+}
