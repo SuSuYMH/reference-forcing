@@ -211,7 +211,8 @@ function makePlayer(id, model) {
   video.muted = true;
   video.preload = 'none';
   video.poster = model.poster;
-  video.setAttribute('aria-label', `${example().title} · ${methods[id]}`);
+  const sceneLabel = example().title || `Demo ${state.index + 1}`;
+  video.setAttribute('aria-label', `${sceneLabel} · ${methods[id]}`);
   const screen = element('div', 'rollout-screen');
   const playButton = element('button', 'play', '▶');
   playButton.type = 'button';
