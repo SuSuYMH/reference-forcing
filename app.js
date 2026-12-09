@@ -211,8 +211,7 @@ function makePlayer(id, model) {
   video.muted = true;
   video.preload = 'none';
   video.poster = model.poster;
-  const sceneLabel = example().title || `Demo ${state.index + 1}`;
-  video.setAttribute('aria-label', `${sceneLabel} · ${methods[id]}`);
+  video.setAttribute('aria-label', `${example().title} · ${methods[id]}`);
   const screen = element('div', 'rollout-screen');
   const playButton = element('button', 'play', '▶');
   playButton.type = 'button';
@@ -238,9 +237,8 @@ function showScene() {
   round = -1;
   status();
   const data = example();
-  node('scene-title').textContent = data.title || '';
-  node('scene-title').closest('.scene-top').hidden = !data.title;
-  node('scene-description').textContent = data.description || '';
+  node('scene-title').textContent = data.title;
+  node('scene-description').textContent = data.description;
   for (const button of node('examples').querySelectorAll('button')) {
     button.setAttribute('aria-pressed', String(button.dataset.case === data.id));
   }
@@ -268,29 +266,20 @@ function showScene() {
 }
 
 function createGallery() {
-  const gallery = node('examples');
-  const numbered = state.cases.every(scene => !scene.title);
-  gallery.classList.toggle('scene-options', !numbered);
-  gallery.classList.toggle('segmented', numbered);
-  gallery.replaceChildren(...state.cases.map((scene, index) => {
-    const button = element('button', numbered ? '' : 'scene-option');
+  node('examples').replaceChildren(...state.cases.map((scene, index) => {
+    const button = element('button', 'scene-option');
     button.type = 'button';
     button.dataset.case = scene.id;
-    if (numbered) {
-      button.textContent = String(index + 1);
-      button.setAttribute('aria-label', `Demo ${index + 1}`);
-    } else {
-      const image = element('img');
-      image.src = scene.methods.referenceforcing.poster;
-      image.alt = '';
-      image.loading = 'lazy';
-      image.decoding = 'async';
-      const label = element('span', 'option-text', scene.title);
-      const arrow = element('span', 'option-arrow', '↗');
-      arrow.setAttribute('aria-hidden', 'true');
-      label.append(arrow);
-      button.append(image, label);
-    }
+    const image = element('img');
+    image.src = scene.methods.referenceforcing.poster;
+    image.alt = '';
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    const label = element('span', 'option-text', scene.title);
+    const arrow = element('span', 'option-arrow', '↗');
+    arrow.setAttribute('aria-hidden', 'true');
+    label.append(arrow);
+    button.append(image, label);
     button.addEventListener('click', () => {
       if (state.index !== index) {
         state.index = index;

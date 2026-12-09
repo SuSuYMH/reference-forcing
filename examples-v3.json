@@ -1,6 +1,8 @@
 [
   {
     "id": "demo_1",
+    "title": "From tree to cottage",
+    "description": "A courtyard evolves through separate edits to the tree, chair, and visitor.",
     "initialPrompt": "A spacious, sunny garden in a full-body wide view. The landmark occupies the left third and a single chair sits in the right third. A short clear path connects the two. Frame the complete landmark, chair, person and ground without foreground occlusion. Maintain the composition in one continuous locked-camera shot. Keep each listed subject in frame and clearly visible, with no duplicates.\n\nObject 1: on the landmark footprint in the left third of the frame; a small flowering cherry tree; gently swaying its branches in the breeze while rooted in place.\nObject 2: on the chair in the right third of the frame; an adult man in a beige sweater and dark trousers; sitting upright on the right chair with his hands on his knees.\nObject 3: on the ground in the right third of the frame; a simple wooden chair; remaining still and supporting the seated person.",
     "events": [
       {
@@ -69,7 +71,8 @@
             "edited": "media/v3-rollouts/story02-longlive-04-edited.webp"
           }
         ],
-        "preview": "media/v3-rollouts/demo_1_longlive.mp4"
+        "preview": "media/v3-rollouts/demo_1_longlive.mp4",
+        "original": "media/v3-rollouts/demo_1_longlive_original.mp4"
       },
       "memflow": {
         "duration": 29.208333333333332,
@@ -103,7 +106,8 @@
             "edited": "media/v3-rollouts/story02-memflow-04-edited.webp"
           }
         ],
-        "preview": "media/v3-rollouts/demo_1_memflow.mp4"
+        "preview": "media/v3-rollouts/demo_1_memflow.mp4",
+        "original": "media/v3-rollouts/demo_1_memflow_original.mp4"
       },
       "iamflow": {
         "duration": 29.208333333333332,
@@ -137,7 +141,8 @@
             "edited": "media/v3-rollouts/story02-iamflow-04-edited.webp"
           }
         ],
-        "preview": "media/v3-rollouts/demo_1_iamflow.mp4"
+        "preview": "media/v3-rollouts/demo_1_iamflow.mp4",
+        "original": "media/v3-rollouts/demo_1_iamflow_original.mp4"
       },
       "referenceforcing": {
         "duration": 29.208333333333332,
@@ -171,12 +176,15 @@
             "edited": "media/v3-rollouts/story02-04-edited.webp"
           }
         ],
-        "preview": "media/v3-rollouts/demo_1_referenceforcing.mp4"
+        "preview": "media/v3-rollouts/demo_1_referenceforcing.mp4",
+        "original": "media/v3-rollouts/demo_1_referenceforcing_original.mp4"
       }
     }
   },
   {
     "id": "demo_2",
+    "title": "Sit down and stand up",
+    "description": "A visitor approaches an armchair as the furniture, plant, and visitor are updated over four rounds.",
     "initialPrompt": "A bright uncluttered living room with a low stand at the left and a seat area at the right. Use a fixed full-body wide shot showing the central floor and a clear two-step path to the seat. Keep the unoccupied central area clear until an introduction. Maintain the composition in one continuous locked-camera shot. Keep each listed subject in frame and clearly visible, with no duplicates.\n\nObject 1: the left third of the frame; a leafy green rubber plant in a black pot; remaining stationary.\nObject 2: the right third of the frame; a plain gray upholstered armchair; remaining empty and still.",
     "events": [
       {
@@ -245,7 +253,8 @@
             "edited": "media/v3-rollouts/int03-longlive-04-edited.webp"
           }
         ],
-        "preview": "media/v3-rollouts/demo_2_longlive.mp4"
+        "preview": "media/v3-rollouts/demo_2_longlive.mp4",
+        "original": "media/v3-rollouts/demo_2_longlive_original.mp4"
       },
       "memflow": {
         "duration": 29.208333333333332,
@@ -279,7 +288,8 @@
             "edited": "media/v3-rollouts/int03-memflow-04-edited.webp"
           }
         ],
-        "preview": "media/v3-rollouts/demo_2_memflow.mp4"
+        "preview": "media/v3-rollouts/demo_2_memflow.mp4",
+        "original": "media/v3-rollouts/demo_2_memflow_original.mp4"
       },
       "iamflow": {
         "duration": 29.208333333333332,
@@ -313,7 +323,8 @@
             "edited": "media/v3-rollouts/int03-iamflow-04-edited.webp"
           }
         ],
-        "preview": "media/v3-rollouts/demo_2_iamflow.mp4"
+        "preview": "media/v3-rollouts/demo_2_iamflow.mp4",
+        "original": "media/v3-rollouts/demo_2_iamflow_original.mp4"
       },
       "referenceforcing": {
         "duration": 29.208333333333332,
@@ -347,12 +358,15 @@
             "edited": "media/v3-rollouts/int03-04-edited.webp"
           }
         ],
-        "preview": "media/v3-rollouts/demo_2_referenceforcing.mp4"
+        "preview": "media/v3-rollouts/demo_2_referenceforcing.mp4",
+        "original": "media/v3-rollouts/demo_2_referenceforcing_original.mp4"
       }
     }
   },
   {
     "id": "demo_3",
+    "title": "Pondside changes",
+    "description": "A flamingo enters a pondside scene before the shrub, bird, and rock are replaced.",
     "initialPrompt": "A quiet pond bank with a stone planter location at the left and a small display area at the right. Use a fixed low eye-level wide shot showing the dry central movement patch and generous headroom. The pond remains a background strip and all action stays on dry ground. Keep the unoccupied central area clear until an introduction. Maintain the composition in one continuous locked-camera shot. Keep each listed subject in frame and clearly visible, with no duplicates.\n\nObject 1: the left third of the frame; a low stone planter containing a round leafy shrub; gently moving its leaves in a light breeze.\nObject 2: the right third of the frame; a low flat gray rock; remaining still.",
     "events": [
       {
@@ -421,7 +435,8 @@
             "edited": "media/v3-rollouts/int05-longlive-04-edited.webp"
           }
         ],
-        "preview": "media/v3-rollouts/demo_3_longlive.mp4"
+        "preview": "media/v3-rollouts/demo_3_longlive.mp4",
+        "original": "media/v3-rollouts/demo_3_longlive_original.mp4"
       },
       "memflow": {
         "duration": 29.8125,
@@ -455,7 +470,8 @@
             "edited": "media/v3-rollouts/int05-memflow-04-edited.webp"
           }
         ],
-        "preview": "media/v3-rollouts/demo_3_memflow.mp4"
+        "preview": "media/v3-rollouts/demo_3_memflow.mp4",
+        "original": "media/v3-rollouts/demo_3_memflow_original.mp4"
       },
       "iamflow": {
         "duration": 29.8125,
@@ -489,7 +505,8 @@
             "edited": "media/v3-rollouts/int05-iamflow-04-edited.webp"
           }
         ],
-        "preview": "media/v3-rollouts/demo_3_iamflow.mp4"
+        "preview": "media/v3-rollouts/demo_3_iamflow.mp4",
+        "original": "media/v3-rollouts/demo_3_iamflow_original.mp4"
       },
       "referenceforcing": {
         "duration": 29.8125,
@@ -523,12 +540,15 @@
             "edited": "media/v3-rollouts/int05-04-edited.webp"
           }
         ],
-        "preview": "media/v3-rollouts/demo_3_referenceforcing.mp4"
+        "preview": "media/v3-rollouts/demo_3_referenceforcing.mp4",
+        "original": "media/v3-rollouts/demo_3_referenceforcing_original.mp4"
       }
     }
   },
   {
     "id": "demo_4",
+    "title": "Miniature railway",
+    "description": "A robot joins a miniature railway, then the locomotive and station change in separate rounds.",
     "initialPrompt": "A model railway table with one short straight track at the left, a building footprint at the right and a broad tabletop lane between them. Use a fixed low three-quarter wide shot that keeps the whole track and lane visible. Keep all subjects at miniature scale. Keep the unoccupied central area clear until an introduction. Maintain the composition in one continuous locked-camera shot. Keep each listed subject in frame and clearly visible, with no duplicates.\n\nObject 1: the left third of the frame; a small blue toy locomotive on the left track; remaining stationary on the track.\nObject 2: the right third of the frame; a simple white model station with a flat roof; remaining still.",
     "events": [
       {
@@ -583,7 +603,8 @@
             "edited": "media/v3-rollouts/int06-longlive-03-edited.webp"
           }
         ],
-        "preview": "media/v3-rollouts/demo_4_longlive.mp4"
+        "preview": "media/v3-rollouts/demo_4_longlive.mp4",
+        "original": "media/v3-rollouts/demo_4_longlive_original.mp4"
       },
       "memflow": {
         "duration": 20.0625,
@@ -611,7 +632,8 @@
             "edited": "media/v3-rollouts/int06-memflow-03-edited.webp"
           }
         ],
-        "preview": "media/v3-rollouts/demo_4_memflow.mp4"
+        "preview": "media/v3-rollouts/demo_4_memflow.mp4",
+        "original": "media/v3-rollouts/demo_4_memflow_original.mp4"
       },
       "iamflow": {
         "duration": 20.0625,
@@ -639,7 +661,8 @@
             "edited": "media/v3-rollouts/int06-iamflow-03-edited.webp"
           }
         ],
-        "preview": "media/v3-rollouts/demo_4_iamflow.mp4"
+        "preview": "media/v3-rollouts/demo_4_iamflow.mp4",
+        "original": "media/v3-rollouts/demo_4_iamflow_original.mp4"
       },
       "referenceforcing": {
         "duration": 20.0625,
@@ -667,12 +690,15 @@
             "edited": "media/v3-rollouts/int06-03-edited.webp"
           }
         ],
-        "preview": "media/v3-rollouts/demo_4_referenceforcing.mp4"
+        "preview": "media/v3-rollouts/demo_4_referenceforcing.mp4",
+        "original": "media/v3-rollouts/demo_4_referenceforcing_original.mp4"
       }
     }
   },
   {
     "id": "demo_5",
+    "title": "Robots on a workbench",
+    "description": "Two robots are replaced in turn, with motions suited to each robot's shape.",
     "initialPrompt": "A clean demonstration platform at a bright robotics exhibition, filmed eye-level and wide. Two small robots occupy separate left and right halves, with a wide gap between them. Give both robots floor space for their motions and keep each full silhouette and support contact visible. Maintain the composition in one continuous locked-camera shot. Keep each listed subject in frame and clearly visible, with no duplicates.\n\nObject 1: in the left half of the platform; a small blue humanoid robot with two arms and two legs; alternately raising its arms while keeping both feet planted.\nObject 2: in the right half of the platform; a small wheeled service robot; rolling slowly forward and then stopping.",
     "events": [
       {
@@ -741,7 +767,8 @@
             "edited": "media/v3-rollouts/story08-longlive-04-edited.webp"
           }
         ],
-        "preview": "media/v3-rollouts/demo_5_longlive.mp4"
+        "preview": "media/v3-rollouts/demo_5_longlive.mp4",
+        "original": "media/v3-rollouts/demo_5_longlive_original.mp4"
       },
       "memflow": {
         "duration": 29.8125,
@@ -775,7 +802,8 @@
             "edited": "media/v3-rollouts/story08-memflow-04-edited.webp"
           }
         ],
-        "preview": "media/v3-rollouts/demo_5_memflow.mp4"
+        "preview": "media/v3-rollouts/demo_5_memflow.mp4",
+        "original": "media/v3-rollouts/demo_5_memflow_original.mp4"
       },
       "iamflow": {
         "duration": 29.8125,
@@ -809,7 +837,8 @@
             "edited": "media/v3-rollouts/story08-iamflow-04-edited.webp"
           }
         ],
-        "preview": "media/v3-rollouts/demo_5_iamflow.mp4"
+        "preview": "media/v3-rollouts/demo_5_iamflow.mp4",
+        "original": "media/v3-rollouts/demo_5_iamflow_original.mp4"
       },
       "referenceforcing": {
         "duration": 29.8125,
@@ -843,7 +872,8 @@
             "edited": "media/v3-rollouts/story08-04-edited.webp"
           }
         ],
-        "preview": "media/v3-rollouts/demo_5_referenceforcing.mp4"
+        "preview": "media/v3-rollouts/demo_5_referenceforcing.mp4",
+        "original": "media/v3-rollouts/demo_5_referenceforcing_original.mp4"
       }
     }
   }
