@@ -337,6 +337,23 @@ for (const [index, tab] of ablationTabs.entries()) {
   });
 }
 
+const bibtexCopy = node('bibtex-copy');
+const bibtexEntry = node('bibtex-entry');
+bibtexCopy.hidden = false;
+bibtexCopy.addEventListener('click', async () => {
+  const feedback = node('bibtex-status');
+  try {
+    await navigator.clipboard.writeText(bibtexEntry.textContent + '\n');
+    feedback.textContent = 'Copied.';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(bibtexEntry);
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(range);
+    feedback.textContent = 'Citation selected. Use your keyboard to copy.';
+  }
+});
+
 fetch('examples-v3.json')
   .then(response => {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);

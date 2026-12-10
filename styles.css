@@ -229,6 +229,9 @@ h1, h2, h3, p { margin: 0; }
 .method-section { --section-tint: #e7eef4; --section-rule: #436985; }
 .benchmark { --section-tint: #eeebf5; --section-rule: #6b5d87; }
 .results-section { --section-tint: #e5eef0; --section-rule: #416771; }
+.citation-section { --section-tint: #e7f0eb; --section-rule: #4a7362; }
+.citation-tools { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; }
+.citation-code { margin: 0; padding: 18px 22px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; }
 .result-table-wrap { overflow-x: auto; }
 .result-table { width: 100%; min-width: 920px; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
 .result-table caption { padding: 16px 20px; color: var(--muted); font-size: 13px; line-height: 1.5; text-align: left; }
